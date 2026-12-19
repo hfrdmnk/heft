@@ -1,0 +1,9 @@
+{
+    "name": "Heft",
+    "short_name": "Heft",
+    "display": "standalone",
+    "start_url": "/",
+    "scope": "/",
+    "background_color": "#ffffff",
+    "theme_color": "#ffffff"
+}

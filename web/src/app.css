@@ -1,13 +1,128 @@
-:root {
-    color-scheme: light dark;
-    font-family: system-ui, sans-serif;
-    background: white;
-    color: black;
+@font-face {
+    font-family: 'iA Writer Quattro V';
+    src: url('/fonts/iAWriterQuattroV.woff2') format('woff2');
+    font-weight: 400 700;
+    font-display: swap;
 }
 
-@media (prefers-color-scheme: dark) {
-    :root {
-        background: oklch(14.1% 0.005 285.823);
-        color: white;
-    }
+:root {
+    color-scheme: light;
+
+    --bg: oklch(100% 0 0);
+    --ink: oklch(21% 0.006 285.8);
+    --quiet: oklch(55% 0.014 285.9);
+    --muted: oklch(66% 0.014 285.9);
+    --grabber: oklch(86% 0.008 285.9);
+    --scrim: oklch(21% 0.006 285.8 / 0.16);
+    --tile: oklch(95.8% 0.003 285.9);
+    --tile-press: oklch(91% 0.005 285.9);
+
+    --reps: oklch(63.2% 0.202 254.088);
+    --weight: oklch(74.4% 0.181 56.458);
+    --duration: oklch(77.1% 0.132 205.437);
+    --distance: oklch(65% 0.22 350);
+    --effort: oklch(55% 0.014 285.9);
+    --pr: oklch(81.5% 0.167 88.756);
+    --up: oklch(74.8% 0.175 153.527);
+    --first: oklch(56% 0.244 300);
+
+    --text-log: 20px;
+    --text-system: 16px;
+    --text-quiet: 13px;
+    --line: 44px;
+    --margin: 20px;
+
+    /* One place to read the insets from, so a screenshot harness can stand in for an iPhone's */
+    --safe-top: env(safe-area-inset-top, 0px);
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'iA Writer Quattro V', 'IBM Plex Mono', monospace;
+    font-weight: 500;
+    font-size: var(--text-log);
+    letter-spacing: -0.04em;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+    -webkit-text-size-adjust: 100%;
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* What a number tracks: its color, the tint behind it, the tint under a finger, and a shade to read on both */
+.reps {
+    --c: var(--reps);
+    --tint: oklch(94% 0.038 254);
+    --press: oklch(86.5% 0.08 254);
+    --deep: oklch(52% 0.2 256);
+}
+
+.weight {
+    --c: var(--weight);
+    --tint: oklch(94.5% 0.045 62);
+    --press: oklch(87% 0.1 60);
+    --deep: oklch(54% 0.15 48);
+}
+
+.duration {
+    --c: var(--duration);
+    --tint: oklch(94.5% 0.04 205);
+    --press: oklch(87% 0.08 205);
+    --deep: oklch(50% 0.095 212);
+}
+
+.distance {
+    --c: var(--distance);
+    --tint: oklch(94.5% 0.034 350);
+    --press: oklch(87.5% 0.08 350);
+    --deep: oklch(53% 0.21 352);
+}
+
+.effort {
+    --c: var(--effort);
+    --tint: oklch(91% 0.006 285.9);
+    --press: oklch(83% 0.01 285.9);
+    --deep: oklch(42% 0.014 285.9);
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+}
+
+html,
+body {
+    height: 100%;
+    overflow: hidden;
+    overscroll-behavior: none;
+}
+
+/* Like a native app, only what's typed can be selected */
+body {
+    -webkit-user-select: none;
+    user-select: none;
+    -webkit-touch-callout: none;
+}
+
+input,
+textarea {
+    -webkit-user-select: text;
+    user-select: text;
+}
+
+button,
+input,
+textarea {
+    font: inherit;
+    letter-spacing: inherit;
+    color: inherit;
+}
+
+button {
+    padding: 0;
+    border: 0;
+    background: none;
+    cursor: pointer;
+    touch-action: manipulation;
 }
