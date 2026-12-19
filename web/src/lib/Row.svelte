@@ -57,9 +57,10 @@
         {#each editor.numbers as { token, kind, index } (index)}
             {#if editor.picked === index}
                 <div class="step {kind}">
+                    <!-- aria-disabled, as WebKit sends a disabled button no mousedown, so the tap would close the keyboard -->
                     <button
                         aria-label={stepLabel(token, false)}
-                        disabled={token.value <= 1}
+                        aria-disabled={token.value <= 1}
                         onclick={() => editor.step(-1)}><Icon name="minus" size={20} /></button
                     >
                     <b aria-live="polite"><Icon name={kind} size={18} />{formatToken(token, token.value)}</b>
@@ -146,11 +147,11 @@
         background: var(--press);
     }
 
-    .step button:disabled {
+    .step button[aria-disabled='true'] {
         cursor: default;
     }
 
-    .step button:disabled :global(.central) {
+    .step button[aria-disabled='true'] :global(.central) {
         opacity: 0.35;
     }
 
