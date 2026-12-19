@@ -56,6 +56,7 @@ func newFakePDS(t *testing.T, did string) *fakePDS {
 	mux.HandleFunc("POST /oauth/token", pds.token)
 	mux.HandleFunc("POST /xrpc/com.atproto.space.createSpace", pds.createSpace)
 	mux.HandleFunc("GET /xrpc/com.atproto.space.listRecords", pds.listRecords)
+	mux.HandleFunc("GET /xrpc/com.atproto.space.getRecord", pds.getRecord)
 	mux.HandleFunc("POST /xrpc/com.atproto.space.applyWrites", pds.applyWrites)
 	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		pds.mu.Lock()
@@ -253,6 +254,22 @@ func (p *fakePDS) listRecords(w http.ResponseWriter, r *http.Request) {
 		page.Cursor = keys[limit-1]
 	}
 	writeJSON(w, page)
+}
+
+func (p *fakePDS) getRecord(w http.ResponseWriter, r *http.Request) {
+	query := r.URL.Query()
+	if !p.checkTarget(w, query.Get("space"), query.Get("repo")) {
+		return
+	}
+
+	p.mu.Lock()
+	defer p.mu.Unlock()
+	value, ok := p.records[query.Get("collection")][query.Get("rkey")]
+	if !ok {
+		xrpcError(w, "RecordNotFound", "")
+		return
+	}
+	writeJSON(w, map[string]any{"value": value})
 }
 
 func (p *fakePDS) applyWrites(w http.ResponseWriter, r *http.Request) {

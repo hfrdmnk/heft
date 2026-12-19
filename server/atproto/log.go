@@ -17,6 +17,7 @@ import (
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
 	"go.laravel.com/web"
+	"golang.org/x/sync/errgroup"
 	"heft/engine"
 )
 
@@ -193,11 +194,11 @@ func PullLog(ctx context.Context, pds *atclient.APIClient) (Log, error) {
 func PushLog(ctx context.Context, pds *atclient.APIClient, changes Changes) (Changes, error) {
 	kept := Changes{Lines: []Line{}, Routines: []Routine{}, Deleted: Deleted{Lines: []string{}, Routines: []string{}}}
 
-	lines, err := listRecords[lineRecord](ctx, pds, LineCollection)
+	lines, err := readRecords[lineRecord](ctx, pds, LineCollection, append(keys(changes.Lines, func(l Line) string { return l.Key }), changes.Deleted.Lines...))
 	if err != nil {
 		return Changes{}, err
 	}
-	routines, err := listRecords[routineRecord](ctx, pds, RoutineCollection)
+	routines, err := readRecords[routineRecord](ctx, pds, RoutineCollection, append(keys(changes.Routines, func(r Routine) string { return r.Key }), changes.Deleted.Routines...))
 	if err != nil {
 		return Changes{}, err
 	}
@@ -403,6 +404,18 @@ func put(exists bool, collection, key string, value any) write {
 	return write{Type: "com.atproto.space.applyWrites#" + action, Collection: collection, Rkey: key, Value: value}
 }
 
+// readRecords reads the records of collection that exist among keys, by key.
+// Reading each key costs a read per record pushed, and paging through the
+// collection a read per 100 records stored. Most pushes carry a few lines into
+// a large log, and the big ones are mostly first uploads into a small one...
+func readRecords[T any](ctx context.Context, pds *atclient.APIClient, collection string, keys []string) (map[string]T, error) {
+	if len(keys) > 10 {
+		return listRecords[T](ctx, pds, collection)
+	}
+
+	return getRecords[T](ctx, pds, collection, keys)
+}
+
 // listRecords reads every record of collection in the log space, by key.
 func listRecords[T any](ctx context.Context, pds *atclient.APIClient, collection string) (map[string]T, error) {
 	records := map[string]T{}
@@ -437,6 +450,48 @@ func listRecords[T any](ctx context.Context, pds *atclient.APIClient, collection
 		}
 		cursor = page.Cursor
 	}
+}
+
+// getRecords reads the records of collection that exist among keys, by key.
+func getRecords[T any](ctx context.Context, pds *atclient.APIClient, collection string, keys []string) (map[string]T, error) {
+	values := make([]*T, len(keys))
+
+	group, ctx := errgroup.WithContext(ctx)
+	group.SetLimit(8)
+	for i, key := range keys {
+		group.Go(func() error {
+			var record struct {
+				Value T `json:"value"`
+			}
+			err := pds.Get(ctx, "com.atproto.space.getRecord", map[string]any{
+				"space":      logSpace(pds),
+				"repo":       pds.AccountDID.String(),
+				"collection": collection,
+				"rkey":       key,
+			}, &record)
+			if isAPIError(err, "RecordNotFound") {
+				return nil
+			}
+			if err != nil {
+				return pdsError(err, "reading "+collection+" "+key)
+			}
+			values[i] = &record.Value
+
+			return nil
+		})
+	}
+	if err := group.Wait(); err != nil {
+		return nil, err
+	}
+
+	records := map[string]T{}
+	for i, value := range values {
+		if value != nil {
+			records[keys[i]] = *value
+		}
+	}
+
+	return records, nil
 }
 
 func logSpace(pds *atclient.APIClient) string {
