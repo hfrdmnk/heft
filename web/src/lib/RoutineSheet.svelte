@@ -29,6 +29,18 @@
 
     const routine = $derived(typeof view === 'number' ? data.routines[view] : undefined);
 
+    /** A new routine was just saved, so the list opens on it, at its end. */
+    let saved = false;
+
+    /** The list shrinks with the sheet as it collapses, so it keeps its end in view until then. */
+    function showSaved(list: HTMLElement) {
+        if (!saved) return;
+        saved = false;
+        const observer = new ResizeObserver(() => (list.scrollTop = list.scrollHeight));
+        observer.observe(list);
+        return () => observer.disconnect();
+    }
+
     function startNew() {
         draft = { title: '', lines: [{ text: '' }] };
         editing = undefined;
@@ -51,6 +63,7 @@
         if (editing === undefined) data.routines.push(routine);
         else data.routines[editing] = routine;
         save();
+        saved = editing === undefined;
         view = editing ?? 'list';
     }
 
@@ -103,7 +116,7 @@
         {#if view === 'list'}
             <h2 id="sheet-title" class="label">Add a routine</h2>
             <button class="new" aria-label="New routine" onclick={startNew}><Icon name="plus" size={22} /></button>
-            <div class="scroll">
+            <div class="scroll" {@attach showSaved}>
                 {#each data.routines as routine, index (index)}
                     <button class="routine" onclick={() => (view = index)}>{routine.title}</button>
                 {/each}
