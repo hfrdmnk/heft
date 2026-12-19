@@ -1,0 +1,29 @@
+{
+  "name": "heft-web",
+  "private": true,
+  "type": "module",
+  "packageManager": "bun@1.4.5",
+  "scripts": {
+    "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"bun run dev:server\" \"bun run dev:vite\"",
+    "dev:server": "cd ../server && go run github.com/air-verse/air@v1.67.4",
+    "dev:vite": "vite",
+    "build": "vite build",
+    "check": "svelte-check --tsconfig ./tsconfig.app.json --fail-on-warnings && tsc -p tsconfig.node.json",
+    "lint": "eslint --max-warnings 0 ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.3",
+    "@tsconfig/svelte": "^5.0.9",
+    "@types/node": "^26.6.12",
+    "concurrently": "^10.1.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-svelte": "^3.24.1",
+    "globals": "^17.15.0",
+    "svelte": "^5.61.0",
+    "svelte-check": "^4.8.0",
+    "typescript": "~6.0.3",
+    "typescript-eslint": "^8.76.0",
+    "vite": "^8.4.3"
+  }
+}

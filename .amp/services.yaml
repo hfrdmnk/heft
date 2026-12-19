@@ -1,0 +1,15 @@
+services:
+  postgres:
+    command: exec "$(ls -d /usr/lib/postgresql/*/bin | sort -V | tail -1)/postgres" -D "$HOME/.local/share/heft/pg" -k /tmp -p 5432 -c listen_addresses=127.0.0.1
+    port: 5432
+  server:
+    command: go run . migrate --force && go run . serve
+    cwd: server
+    port: 8000
+    env:
+      APP_ENV: local
+      SERVER_PORT: "8000"
+    health: /up
+    portal:
+      title: Heft
+      description: Serves the last `bun run build` of web/. Run `bun run build` in web/ to see frontend changes.

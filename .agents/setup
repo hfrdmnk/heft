@@ -1,0 +1,84 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+repo_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+bin_dir="$HOME/.local/bin"
+tool_dir="$HOME/.local/share/heft"
+tmp_dir="$(mktemp -d)"
+trap 'rm -rf "$tmp_dir"' EXIT
+
+mkdir -p "$bin_dir" "$tool_dir"
+export PATH="$bin_dir:$PATH"
+
+run_step() {
+	local label="$1"
+	shift
+	local started=$SECONDS
+	printf '[setup] %s...\n' "$label"
+	"$@"
+	printf '[setup] %s completed in %ss\n' "$label" "$((SECONDS - started))"
+}
+
+arch() {
+	case "$(uname -m)" in
+		x86_64) printf '%s' "$1" ;;
+		aarch64) printf '%s' "$2" ;;
+		*) printf 'unsupported architecture: %s\n' "$(uname -m)" >&2; return 1 ;;
+	esac
+}
+
+install_postgres() {
+	compgen -G '/usr/lib/postgresql/*/bin/initdb' >/dev/null && return
+	sudo apt-get update -qq
+	sudo apt-get install -y postgresql
+}
+
+install_go() {
+	local version install_dir
+	version="$(awk '$1 == "go" { print $2; exit }' "$repo_root/server/go.mod")"
+	if [[ "$version" != *.*.* ]]; then
+		version="$(curl -fsSL 'https://go.dev/dl/?mode=json' | jq -r --arg minor "go$version." '[.[] | select(.version | startswith($minor))][0].version | ltrimstr("go")')"
+	fi
+	install_dir="$tool_dir/go-$version"
+
+	if [[ ! -x "$install_dir/bin/go" ]]; then
+		curl -fsSL "https://go.dev/dl/go${version}.linux-$(arch amd64 arm64).tar.gz" | tar -xz -C "$tmp_dir"
+		mv "$tmp_dir/go" "$install_dir"
+	fi
+
+	ln -sfn "$install_dir/bin/go" "$bin_dir/go"
+	ln -sfn "$install_dir/bin/gofmt" "$bin_dir/gofmt"
+}
+
+install_bun() {
+	local version
+	version="$(sed -n 's/.*"packageManager": "bun@\([^"]*\)".*/\1/p' "$repo_root/web/package.json")"
+	command -v bun >/dev/null && [[ "$(bun --version)" == "$version" ]] && return
+
+	curl -fsSL "https://github.com/oven-sh/bun/releases/download/bun-v${version}/bun-linux-$(arch x64 aarch64).zip" -o "$tmp_dir/bun.zip"
+	unzip -q "$tmp_dir/bun.zip" -d "$tmp_dir/bun"
+	install -m 0755 "$(find "$tmp_dir/bun" -type f -name bun -print -quit)" "$bin_dir/bun"
+	ln -sfn bun "$bin_dir/bunx"
+}
+
+install_dependencies() {
+	(cd "$repo_root/server" && go mod download)
+	(cd "$repo_root/web" && bun install --frozen-lockfile && bun run build)
+}
+
+prepare_local_state() {
+	local data_dir="$tool_dir/pg"
+	[[ -f "$data_dir/PG_VERSION" ]] || "$(compgen -G '/usr/lib/postgresql/*/bin/initdb' | sort -V | tail -1)" -D "$data_dir" -U postgres --auth=trust >/dev/null
+
+	cd "$repo_root/server"
+	[[ -f .env ]] || cp -- .env.example .env
+	grep -q '^APP_KEY=.\+' .env || go run . key:generate
+}
+
+run_step 'installing Postgres' install_postgres
+run_step 'installing Go' install_go
+run_step 'installing Bun' install_bun
+run_step 'installing project dependencies' install_dependencies
+run_step 'preparing local state' prepare_local_state
+
+printf '[setup] ready\n'

@@ -1,0 +1,13 @@
+:root {
+    color-scheme: light dark;
+    font-family: system-ui, sans-serif;
+    background: white;
+    color: black;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        background: oklch(14.1% 0.005 285.823);
+        color: white;
+    }
+}
