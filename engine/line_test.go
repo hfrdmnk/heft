@@ -46,6 +46,8 @@ func TestParseLine(t *testing.T) {
 		{"Squat 5x82,5kg", "Squat", "", []string{"reps@6 [5]", "weight@8 [82,5]kg"}, Set{Sets: 1, Reps: 5, Weight: "82.5", Unit: "kg"}},
 		{"Run 2,5km", "Run", "", []string{"distance@4 [2,5]km"}, Set{Sets: 1, Metres: 2500}},
 		{"Bike 1,5min", "Bike", "", []string{"duration@5 [1,5]min"}, Set{Sets: 1, Seconds: 90}},
+		{"Bench 82,5 kg", "Bench", "", []string{"weight@6 [82,5] kg"}, Set{Sets: 1, Weight: "82.5", Unit: "kg"}},
+		{"Pull ups 8,8,7 kg", "Pull ups", "kg", []string{"sets@9 []8,8,7", "reps@9 [8]", "reps@11 [8]", "reps@13 [7]"}, Set{Sets: 3, Reps: 8}},
 		{"Push ups 8,5", "Push ups", "", []string{"sets@9 []8,5", "reps@9 [8]", "reps@11 [5]"}, Set{Sets: 2, Reps: 8}},
 		{"Bankdrücken 8x60kg", "Bankdrücken", "", []string{"reps@13 [8]", "weight@15 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 
