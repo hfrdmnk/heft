@@ -10,6 +10,21 @@ function afterDigits(token: Token) {
     return token.unit === ':' || token.unit === '@' ? token.end : token.end - token.unit.length;
 }
 
+/** One line per set: "Push ups 3x10" and "Pull ups 8,8,7" each become three lines. */
+function perSet(text: string): string[] | undefined {
+    const { tokens } = parseLine(text);
+    const index = tokens.findIndex((token) => token.kind === 'sets');
+    if (index < 0) return;
+    const sets = tokens[index];
+    const list = tokens.filter((token) => token !== sets && token.start >= sets.start && token.end <= sets.end);
+    if (list.length)
+        return list.map(
+            (token) => text.slice(0, sets.start) + text.slice(token.start, token.end) + text.slice(sets.end),
+        );
+    if (!Number.isInteger(sets.value) || sets.value < 1) return;
+    return Array(sets.value).fill(text.slice(0, sets.start) + text.slice(tokens[index + 1].start));
+}
+
 /** Keeps each line's planned state with its text while the textarea is edited as one string. */
 function carry(before: Line[], texts: string[]): Line[] {
     let head = 0;
@@ -77,8 +92,9 @@ export class Editor {
             : [],
     );
 
+    /** Number buttons for the row. Planned numbers can't be adjusted, only done ones. */
     numbers = $derived(
-        this.focused && !this.names.length && !this.typingName
+        this.focused && !this.names.length && !this.typingName && !this.current.line.planned
             ? this.current.parsed.tokens.flatMap((token, index) =>
                   token.kind === 'sets' ? [] : [{ token, kind: token.kind, index }],
               )
@@ -116,6 +132,26 @@ export class Editor {
             index === before &&
             this.#inName(line.text, selectionStart - start) &&
             (letter || (this.typingName && !digit));
+    }
+
+    /**
+     * Return logs a planned line as shown and moves on to the next line, and splits a line with sets into
+     * one done line per set. Any other return is the textarea's own.
+     */
+    keydown(event: KeyboardEvent) {
+        if (event.key !== 'Enter' || event.isComposing || event.shiftKey) return;
+        const { index, line } = this.current;
+        const sets = perSet(line.text);
+        if (!line.planned && !sets) return;
+        event.preventDefault();
+        const logged = (sets ?? [line.text]).map((text) => ({ text }));
+        const lines = [...this.lines.slice(0, index), ...logged, ...this.lines.slice(index + 1)];
+        const next = index + logged.length;
+        if (!line.planned || next === lines.length) lines.splice(next, 0, { text: '' });
+        this.source.set(lines);
+        this.picked = undefined;
+        this.typingName = false;
+        this.#select(lines.slice(0, next + 1).reduce((end, line) => end + line.text.length + 1, -1));
     }
 
     selectionChange() {

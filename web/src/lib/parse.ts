@@ -74,18 +74,31 @@ function readWord(text: string, start: number, end: number): Token[] | undefined
     if (kinds === 'reps reps weight') return read('sets', 'reps', 'weight');
 }
 
+// Reads a reps list such as "8,8,7" as the engine does: a sets token over the whole list, then each set's reps.
+function readList(text: string, start: number, word: string): Token[] | undefined {
+    if (!word.includes(',')) return readWord(text, start, start + word.length);
+    if (!/^\d+(,\d+)+$/.test(word)) return;
+    const reps = [...word.matchAll(/\d+/g)].map((n): Token => ({
+        kind: 'reps',
+        value: Number(n[0]),
+        unit: '',
+        start: start + n.index,
+        end: start + n.index + n[0].length,
+    }));
+    return [{ kind: 'sets', value: reps.length, unit: '', start, end: start + word.length }, ...reps];
+}
+
 export function parseLine(text: string): ParsedLine {
     const tokens: Token[] = [];
     let nameEnd = text.length;
     const words = text.matchAll(/\S+/g);
     for (const word of words) {
-        const start = word.index;
-        const read = /^[\d@]/.test(word[0]) ? readWord(text, start, start + word[0].length) : undefined;
+        const read = /^[\d@]/.test(word[0]) ? readList(text, word.index, word[0]) : undefined;
         if (!read) {
             if (tokens.length) break;
             continue;
         }
-        if (!tokens.length) nameEnd = start;
+        if (!tokens.length) nameEnd = word.index;
         tokens.push(...read);
     }
     if (!tokens.length) nameEnd = text.length;
