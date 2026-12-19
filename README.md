@@ -10,7 +10,7 @@ A workout log that works like a notebook. Each day is a page, each line is an ex
 
 ## Development
 
-Run `.agents/setup` once to install Go, Bun and Postgres. Then start the Go server and the Vite dev server together:
+Run `.agents/setup` once to install Go, TinyGo, Bun and Postgres. Then start the Go server and the Vite dev server together:
 
 ```sh
 cd web && bun run dev

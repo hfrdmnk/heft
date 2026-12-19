@@ -50,6 +50,18 @@ install_go() {
 	ln -sfn "$install_dir/bin/gofmt" "$bin_dir/gofmt"
 }
 
+install_tinygo() {
+	local version=0.45.0 install_dir
+	install_dir="$tool_dir/tinygo-$version"
+
+	if [[ ! -x "$install_dir/bin/tinygo" ]]; then
+		curl -fsSL "https://github.com/tinygo-org/tinygo/releases/download/v${version}/tinygo${version}.linux-$(arch amd64 arm64).tar.gz" | tar -xz -C "$tmp_dir"
+		mv "$tmp_dir/tinygo" "$install_dir"
+	fi
+
+	ln -sfn "$install_dir/bin/tinygo" "$bin_dir/tinygo"
+}
+
 install_bun() {
 	local version
 	version="$(sed -n 's/.*"packageManager": "bun@\([^"]*\)".*/\1/p' "$repo_root/web/package.json")"
@@ -77,6 +89,7 @@ prepare_local_state() {
 
 run_step 'installing Postgres' install_postgres
 run_step 'installing Go' install_go
+run_step 'installing TinyGo' install_tinygo
 run_step 'installing Bun' install_bun
 run_step 'installing project dependencies' install_dependencies
 run_step 'preparing local state' prepare_local_state

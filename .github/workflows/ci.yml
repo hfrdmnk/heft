@@ -71,6 +71,19 @@ jobs:
         working-directory: engine
         run: go vet ./... && go test ./...
 
+      - uses: acifani/setup-tinygo@v3
+        with:
+          tinygo-version: 0.45.0
+          install-binaryen: false
+
+      - name: Test engine with TinyGo
+        working-directory: engine
+        run: tinygo test ./...
+
+      - name: Build engine wasm
+        working-directory: engine
+        run: ./build-wasm.sh
+
       - name: Test server
         working-directory: server
         run: go vet ./... && go test ./...
