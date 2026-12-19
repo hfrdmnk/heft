@@ -2,6 +2,7 @@ package bootstrap
 
 import (
 	"slices"
+	"time"
 
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
@@ -28,6 +29,7 @@ func Options() laravel.Options {
 			Channels: routes.Channels,
 			Health:   "/up",
 		},
+		Configure: configure,
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
 			// The web app calls /api from its own origin, logged in with its session cookie...
@@ -46,4 +48,9 @@ func Options() laravel.Options {
 
 		Services: laravel.BuildServices(services.New),
 	}
+}
+
+func configure(cfg *config.Config, env *config.Env) {
+	// People open Heft from the Home Screen about once a day, so a login lasts as long as an unused OAuth session (see atproto.Prune)...
+	cfg.Session.Lifetime = time.Duration(env.Int("SESSION_LIFETIME", 180*24*60)) * time.Minute
 }
