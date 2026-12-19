@@ -230,11 +230,12 @@ func (p *parser) operand(i int) (operand, bool) {
 	if end == i {
 		return operand{}, false
 	}
-	// A comma is a decimal point only when a unit is glued to the number, as in 82,5kg; otherwise 8,5 is a
-	// reps list.
+	// A reps list takes no unit, so a single comma followed by a unit is a decimal point, as in 82,5kg or
+	// 82,5 kg; otherwise 8,5 is a reps list.
 	if end < len(s) && s[end] == ',' && digits(s, i) == end {
 		if e := digits(s, end+1); e > end+1 {
-			if kind, _, _ := unit(s[e:word(s, e)]); kind != 0 {
+			u := skipSpace(s, e)
+			if kind, _, _ := unit(s[u:word(s, u)]); kind != 0 {
 				end = e
 			}
 		}
