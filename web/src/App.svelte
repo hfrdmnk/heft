@@ -1,7 +1,181 @@
 <script lang="ts">
-    const today = new Date().toLocaleDateString(undefined, { weekday: 'long', day: 'numeric', month: 'long' });
+    import { onMount, tick } from 'svelte';
+    import { Editor } from './lib/editor.svelte';
+    import { suggest } from './lib/exercises';
+    import Icon from './lib/Icon.svelte';
+    import Note from './lib/Note.svelte';
+    import { parseLine } from './lib/parse';
+    import RoutineSheet, { type View } from './lib/RoutineSheet.svelte';
+    import Row from './lib/Row.svelte';
+    import { data, history, save, today, type Line, type Routine } from './lib/store.svelte';
+
+    if (data.days[today]?.at(-1)?.text !== '') data.days[today] = [...(data.days[today] ?? []), { text: '' }];
+
+    const editor = new Editor(
+        {
+            get: () => data.days[today],
+            set: (lines) => {
+                data.days[today] = lines;
+                save();
+            },
+        },
+        { suggests: true },
+    );
+
+    const date = new Date().toLocaleDateString('en-GB', { weekday: 'short', day: 'numeric', month: 'short' });
+
+    let viewport: { top: number; height: number } | undefined = $state();
+    let sheet: View | undefined = $state();
+    let scroller: HTMLElement;
+
+    // iOS shrinks innerHeight with the keyboard too; the root's client height stays the layout viewport's.
+    const keyboard = $derived(viewport !== undefined && viewport.height < document.documentElement.clientHeight - 120);
+
+    // The app follows the visual viewport, so the row above the keyboard sits right on it and the note ends above both.
+    onMount(() => {
+        scroller.scrollTop = scroller.scrollHeight;
+        const visual = window.visualViewport;
+        if (!visual) return;
+        const update = () => (viewport = { top: visual.offsetTop, height: visual.height });
+        update();
+        visual.addEventListener('resize', update);
+        visual.addEventListener('scroll', update);
+        return () => {
+            visual.removeEventListener('resize', update);
+            visual.removeEventListener('scroll', update);
+        };
+    });
+
+    async function toEnd() {
+        await tick();
+        scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+    }
+
+    function openRoutines() {
+        sheet = 'list';
+        toEnd();
+    }
+
+    function addRoutine(routine: Routine) {
+        const past = history();
+        const added = routine.lines.map((text): Line => {
+            const { name, tokens } = parseLine(text);
+            if (!text.trim()) return { text: '' };
+            if (tokens.length) return { text, planned: true };
+            const numbers = suggest(name, past);
+            return numbers ? { text: `${name} ${numbers}`, planned: true, suggested: true } : { text };
+        });
+        data.days[today] = [...data.days[today].slice(0, -1), ...added, { text: '' }];
+        save();
+        sheet = undefined;
+        toEnd();
+    }
+
+    const tabs = [
+        { name: 'today', label: 'Today' },
+        { name: 'timer', label: 'Timer' },
+        { name: 'stats', label: 'Stats' },
+        { name: 'settings', label: 'Settings' },
+    ] as const;
 </script>
 
-<main>
-    <h1>{today}</h1>
-</main>
+<div
+    id="app"
+    class={{ keyboard }}
+    style:top={viewport ? `${viewport.top}px` : undefined}
+    style:height={viewport ? `${viewport.height}px` : undefined}
+>
+    <header>
+        <h1>Today</h1>
+        <time datetime={today}>{date}</time>
+    </header>
+    <main bind:this={scroller} class={{ 'making-room': sheet === 'list' }}>
+        <Note {editor} label="Today's exercises" decorate onroutines={openRoutines} />
+    </main>
+    {#if editor.focused}
+        <Row {editor} />
+    {:else}
+        <nav>
+            {#each tabs as tab (tab.name)}
+                <button aria-label={tab.label} aria-current={tab.name === 'today' ? 'page' : undefined}>
+                    <Icon name={tab.name} size={25} />
+                </button>
+            {/each}
+        </nav>
+    {/if}
+    <RoutineSheet bind:view={sheet} onadd={addRoutine} />
+</div>
+
+<style>
+    #app {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 100%;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
+
+    /* The keyboard covers the home indicator */
+    #app.keyboard {
+        --safe-bottom: 0px;
+    }
+
+    header {
+        flex: none;
+        display: flex;
+        justify-content: space-between;
+        padding: calc(var(--safe-top) + 12px) var(--margin) 12px;
+        font-size: var(--text-quiet);
+        line-height: 20px;
+        letter-spacing: -0.02em;
+        color: var(--quiet);
+    }
+
+    h1 {
+        font: inherit;
+    }
+
+    /* The note scrolls under the header and fades out there */
+    main {
+        flex: 1;
+        min-height: 0;
+        display: flex;
+        flex-direction: column;
+        padding: 0 var(--margin) 8px;
+        overflow-y: auto;
+        overscroll-behavior: contain;
+        scrollbar-width: none;
+        mask-image: linear-gradient(transparent, #000 28px);
+    }
+
+    main > :global(.note) {
+        flex: 1 0 auto;
+    }
+
+    /* The collapsed routine sheet covers the tab bar and more, so the writing line stays above it */
+    main.making-room {
+        padding-bottom: 207px;
+    }
+
+    nav {
+        flex: none;
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        height: calc(49px + var(--safe-bottom));
+        padding: 2px 8px 0;
+    }
+
+    nav button {
+        display: grid;
+        place-items: center;
+        height: 48px;
+        color: var(--quiet);
+    }
+
+    nav button[aria-current] {
+        color: var(--ink);
+    }
+</style>
