@@ -32,11 +32,17 @@
     const keyboard = $derived(viewport !== undefined && viewport.height < document.documentElement.clientHeight - 120);
 
     // The app follows the visual viewport, so the row above the keyboard sits right on it and the note ends above both.
+    // A note scrolled to its end stays there when that size changes, as it does while the app launches.
     onMount(() => {
         scroller.scrollTop = scroller.scrollHeight;
         const visual = window.visualViewport;
         if (!visual) return;
-        const update = () => (viewport = { top: visual.offsetTop, height: visual.height });
+        const update = async () => {
+            const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
+            viewport = { top: visual.offsetTop, height: visual.height };
+            await tick();
+            if (atEnd) scroller.scrollTop = scroller.scrollHeight;
+        };
         update();
         visual.addEventListener('resize', update);
         visual.addEventListener('scroll', update);
