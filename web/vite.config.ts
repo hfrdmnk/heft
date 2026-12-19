@@ -11,6 +11,6 @@ export default defineConfig(({ command }) => ({
         emptyOutDir: true,
     },
     server: {
-        proxy: { '/api': server, '/up': server },
+        proxy: { '/api': server, '/oauth': server, '/up': server },
     },
 }));

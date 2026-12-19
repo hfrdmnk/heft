@@ -17,8 +17,7 @@ func database(ctx context.Context) error {
 	// _, err := factories.User.CreateMany(ctx, 10)
 
 	_, err := factories.User.Create(ctx, func(user *models.User) {
-		user.Name = "Test User"
-		user.Email = "test@example.com"
+		user.Handle = "test.bsky.social"
 	})
 
 	return err

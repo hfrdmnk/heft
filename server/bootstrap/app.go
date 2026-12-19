@@ -1,6 +1,8 @@
 package bootstrap
 
 import (
+	"slices"
+
 	laravel "go.laravel.com"
 	"go.laravel.com/auth"
 	"go.laravel.com/config"
@@ -28,6 +30,8 @@ func Options() laravel.Options {
 		},
 		Middleware: func(m *laravel.Middleware, cfg *config.Config) {
 			m.Web.Append(auth.Session[models.User]{})
+			// The web app calls /api from its own origin, logged in with its session cookie...
+			m.API = slices.Clone(m.Web)
 		},
 
 		Drivers:    []db.Driver{postgres.Driver},
