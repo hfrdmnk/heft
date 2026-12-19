@@ -94,6 +94,7 @@
 {#snippet caret()}{#key editor.caret}<i class="caret"></i>{/key}{/snippet}
 
 <div class="note">
+    <!-- A tap that focuses the note moves the caret without a selectionchange on iOS, so the click reports it -->
     <textarea
         bind:this={editor.el}
         class={editor.picked === undefined ? undefined : editor.current.parsed.tokens[editor.picked]?.kind}
@@ -106,6 +107,7 @@
         oninput={(event) => editor.input(event)}
         onkeydown={(event) => editor.keydown(event)}
         onfocus={() => editor.focus()}
+        onclick={() => editor.selectionChange()}
         onblur={() => editor.blur()}></textarea>
     <div class="lines" {@attach keepCaretInView} {@attach (lines) => void followCaret(lines, editor.caret)}>
         {#each editor.lines as line, index (index)}
