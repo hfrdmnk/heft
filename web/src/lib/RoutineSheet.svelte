@@ -8,7 +8,8 @@
     import Row from './Row.svelte';
     import { data, save, type Line, type Routine } from './store.svelte';
 
-    export type View = 'list' | 'new' | number;
+    /** The list, a routine opened by its index, or the editor for a new or an existing routine. */
+    export type View = 'list' | number | 'write';
 
     let {
         view = $bindable(),
@@ -19,6 +20,8 @@
     } = $props();
 
     let draft: { title: string; lines: Line[] } = $state({ title: '', lines: [{ text: '' }] });
+    /** The routine being edited, or undefined while writing a new one. */
+    let editing: number | undefined = $state();
     const editor = new Editor({ get: () => draft.lines, set: (lines) => (draft.lines = lines) }, { suggests: false });
     let title: HTMLInputElement | undefined = $state();
     let drag = $state(0);
@@ -28,15 +31,32 @@
 
     function startNew() {
         draft = { title: '', lines: [{ text: '' }] };
+        editing = undefined;
         // Focus while the tap is still being handled, or iOS won't raise the keyboard.
-        flushSync(() => (view = 'new'));
+        flushSync(() => (view = 'write'));
         title?.focus();
     }
 
-    function saveNew() {
+    function edit(index: number) {
+        const { title, lines } = data.routines[index];
+        draft = { title, lines: [...lines, ''].map((text) => ({ text })) };
+        editing = index;
+        view = 'write';
+    }
+
+    function saveDraft() {
         const lines = draft.lines.map((line) => line.text.trim());
         while (lines.length && !lines.at(-1)) lines.pop();
-        data.routines.push({ title: draft.title.trim(), lines });
+        const routine = { title: draft.title.trim(), lines };
+        if (editing === undefined) data.routines.push(routine);
+        else data.routines[editing] = routine;
+        save();
+        view = editing ?? 'list';
+    }
+
+    function remove() {
+        if (editing === undefined || !confirm(`Delete ${data.routines[editing].title}?`)) return;
+        data.routines.splice(editing, 1);
         save();
         view = 'list';
     }
@@ -90,15 +110,18 @@
             </div>
         {:else}
             <div class="bar">
-                <button aria-label="Back to routines" onclick={() => (view = 'list')}><Icon name="back" /></button>
-                {#if view === 'new'}
-                    <button class="save" aria-label="Save routine" disabled={!draft.title.trim()} onclick={saveNew}
+                {#if view === 'write'}
+                    <button aria-label="Back" onclick={() => (view = editing ?? 'list')}><Icon name="back" /></button>
+                    <button class="save" aria-label="Save routine" disabled={!draft.title.trim()} onclick={saveDraft}
                         ><Icon name="save" /></button
                     >
+                {:else}
+                    <button aria-label="Back to routines" onclick={() => (view = 'list')}><Icon name="back" /></button>
+                    <button class="edit" onclick={() => typeof view === 'number' && edit(view)}>Edit</button>
                 {/if}
             </div>
             <div class="scroll">
-                {#if view === 'new'}
+                {#if view === 'write'}
                     <input
                         bind:this={title}
                         bind:value={draft.title}
@@ -123,15 +146,18 @@
                 <p class="how">
                     Exercises without numbers get a new suggestion<br />each time. Numbers you write always stay.
                 </p>
-                {#if view === 'new'}
+                {#if view === 'write'}
                     <Note {editor} label="Exercises" />
+                    {#if editing !== undefined}
+                        <button class="delete" onclick={remove}>Delete routine</button>
+                    {/if}
                 {:else}
                     {#each routine?.lines ?? [] as line, index (index)}
                         <p class="line">{line}</p>
                     {/each}
                 {/if}
             </div>
-            {#if view === 'new'}
+            {#if view === 'write'}
                 <Row {editor} />
             {:else if routine}
                 <button class="add" onclick={() => onadd(routine)}>Add to today</button>
@@ -246,6 +272,19 @@
     .bar .save {
         place-items: center end;
         margin: 0 -3px 0 0;
+    }
+
+    .bar .edit {
+        place-items: center end;
+        margin: 0;
+    }
+
+    .delete {
+        display: block;
+        height: var(--line);
+        margin-top: 24px;
+        font-size: var(--text-system);
+        color: var(--quiet);
     }
 
     .bar .save:disabled {
