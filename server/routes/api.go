@@ -19,7 +19,8 @@ func API(route *routing.Router, cfg *config.Config) {
 		route.Get("/user", currentuser.Show)
 		route.Delete("/session", sessions.Destroy)
 		route.Get("/log", workoutlog.Show)
-		route.Patch("/log", workoutlog.Update)
+		// The most a valid push holds: 200 lines of 6 fields, 50 routines of up to 204, and 250 deletions...
+		route.Patch("/log", workoutlog.Update).Limits(web.Limits{Fields: 12_000})
 	})
 }
 

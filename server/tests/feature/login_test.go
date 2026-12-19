@@ -3,6 +3,8 @@ package feature_test
 import (
 	"context"
 	"net/http"
+	"net/url"
+	"slices"
 	"strings"
 	"testing"
 
@@ -71,6 +73,41 @@ func TestLoginsOutlastAClosedBrowserForHalfAYear(t *testing.T) {
 		}
 	}
 	t.Error("the response set no session cookie")
+}
+
+func TestLoggingInCreatesTheLogSpaceAndTheUser(t *testing.T) {
+	client := tests.New(t)
+	pds := newFakePDS(t, did)
+	state := pds.startLogin(client)
+
+	client.WithSession(map[string]any{"atproto_oauth_state": state}).
+		Get("/oauth/callback?"+url.Values{"state": {state}, "iss": {pds.url}, "code": {"code"}}.Encode()).
+		AssertRedirect("/").
+		AssertSessionHas(atproto.SessionKey, state)
+
+	client.AssertDatabaseHas("users", db.Values{"did": did, "handle": "lifter.example"})
+	client.AssertDatabaseHas("oauth_sessions", db.Values{"did": did, "session_id": state})
+	if !slices.Contains(pds.spaces, pds.space()) {
+		t.Errorf("spaces = %v, want the workout log space", pds.spaces)
+	}
+	client.GetJSON("/api/user").AssertOK().AssertJSON(map[string]any{"did": did, "handle": "lifter.example"})
+}
+
+func TestAccountsOnServersWithoutPrivateSpacesCantLogIn(t *testing.T) {
+	client := tests.New(t)
+	pds := newFakePDS(t, did)
+	pds.noSpaces = true
+	state := pds.startLogin(client)
+
+	client.WithSession(map[string]any{"atproto_oauth_state": state}).
+		Get("/oauth/callback?" + url.Values{"state": {state}, "iss": {pds.url}, "code": {"code"}}.Encode()).
+		AssertForbidden().
+		AssertSeeText("Your server doesn't support private spaces yet").
+		AssertGuest()
+
+	client.AssertDatabaseMissing("users", db.Values{"did": did})
+	client.AssertDatabaseMissing("oauth_sessions", db.Values{"did": did})
+	client.GetJSON("/api/user").AssertUnauthorized()
 }
 
 func TestGuestsCantLogOut(t *testing.T) {
