@@ -257,6 +257,34 @@ func TestAFirstUploadReadsTheLogInPagesAndWritesInBatches(t *testing.T) {
 	user.GetJSON("/api/log").AssertOK().AssertJSONCount("lines", 350).AssertJSONCount("routines", 50)
 }
 
+func TestASmallPushReadsOnlyTheRecordsItTouches(t *testing.T) {
+	client := tests.New(t)
+	pds := newFakePDS(t, did)
+	user, _ := pds.login(client)
+	for i := range 250 {
+		pds.put(atproto.LineCollection, string(syntax.NewTIDFromInteger(uint64(1_000_000+i))), map[string]any{
+			"$type": "page.heft.line", "text": "Plank 60s", "date": "2026-12-18", "status": "done", "position": i,
+			"updatedAt": "2026-12-18T12:00:00.000Z",
+		})
+	}
+	stored, deleted := string(syntax.NewTIDFromInteger(1_000_007)), string(syntax.NewTIDFromInteger(1_000_008))
+
+	user.PatchJSON("/api/log", map[string]any{
+		"lines": []any{
+			map[string]any{"key": stored, "date": "2026-12-18", "position": 7, "text": "Plank 90s", "status": "done", "updatedAt": "2026-12-19T12:00:00Z"},
+			map[string]any{"key": "3mabc2222222a", "date": "2026-12-19", "position": 0, "text": "Curl 3x12", "status": "done", "updatedAt": "2026-12-19T12:00:00Z"},
+		},
+		"deleted": map[string]any{"lines": []string{deleted}},
+	}).AssertOK().AssertJSON(nothingKept)
+
+	if reads, pages := pds.calls["/xrpc/com.atproto.space.getRecord"], pds.calls["/xrpc/com.atproto.space.listRecords"]; reads != 3 || pages != 0 {
+		t.Errorf("the push made %d getRecord and %d listRecords calls, want 3 and 0", reads, pages)
+	}
+	if pds.record(atproto.LineCollection, stored)["text"] != "Plank 90s" || pds.record(atproto.LineCollection, "3mabc2222222a") == nil || pds.record(atproto.LineCollection, deleted) != nil {
+		t.Error("the push didn't update, create and delete the records it carried")
+	}
+}
+
 func TestARateLimitedPushTellsTheWebAppToRetryLater(t *testing.T) {
 	client := tests.New(t)
 	pds := newFakePDS(t, did)
