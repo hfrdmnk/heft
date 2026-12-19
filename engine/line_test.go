@@ -38,6 +38,15 @@ func TestParseLine(t *testing.T) {
 		{"Bench 60kg 8", "Bench", "", []string{"weight@6 [60]kg", "reps@11 [8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 		{"Bench 60kg", "Bench", "", []string{"weight@6 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
 		{"Bench 8x60kg@8", "Bench", "", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@12 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
+		{"Squat 5x5 @ 100 kg @8", "Squat", "", []string{"sets@6 [5]", "reps@8 [5]", "weight@12 [100] kg", "effort@19 @[8]"}, Set{Sets: 5, Reps: 5, Weight: "100", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
+		{"Bench 8 @ 60kg", "Bench", "", []string{"reps@6 [8]", "weight@10 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
+		{"Bench @60kg", "Bench", "", []string{"weight@7 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
+		{"Squat 5x100kg rpe 8 m", "Squat", "m", []string{"reps@6 [5]", "weight@8 [100]kg", "effort@14 rpe [8]"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
+		{"Bench 82,5kg", "Bench", "", []string{"weight@6 [82,5]kg"}, Set{Sets: 1, Weight: "82.5", Unit: "kg"}},
+		{"Squat 5x82,5kg", "Squat", "", []string{"reps@6 [5]", "weight@8 [82,5]kg"}, Set{Sets: 1, Reps: 5, Weight: "82.5", Unit: "kg"}},
+		{"Run 2,5km", "Run", "", []string{"distance@4 [2,5]km"}, Set{Sets: 1, Metres: 2500}},
+		{"Bike 1,5min", "Bike", "", []string{"duration@5 [1,5]min"}, Set{Sets: 1, Seconds: 90}},
+		{"Push ups 8,5", "Push ups", "", []string{"sets@9 []8,5", "reps@9 [8]", "reps@11 [5]"}, Set{Sets: 2, Reps: 8}},
 		{"Bankdrücken 8x60kg", "Bankdrücken", "", []string{"reps@13 [8]", "weight@15 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 
 		// Multi-set notation gives a sets token and one set's values.
@@ -85,14 +94,14 @@ func TestParseLine(t *testing.T) {
 		{"Plank 45.5s", "Plank 45.5s", "", nil, Set{}},
 		{"Run 10:75", "Run 10:75", "", nil, Set{}},
 		{"Squat 0x10", "Squat 0x10", "", nil, Set{}},
-		{"Bench 82,5kg", "Bench 82,5kg", "", nil, Set{}},
+		{"Plank 45,5s", "Plank 45,5s", "", nil, Set{}},
 		{"Push ups 99999999999", "Push ups 99999999999", "", nil, Set{}},
 
 		// A shape that does not fit keeps its longest fitting start.
 		{"Bench 60kg x 40kg", "Bench", "x 40kg", []string{"weight@6 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
 		{"Squat 3x8x60kgx2", "Squat 3x8x60kgx2", "", nil, Set{}},
 		{"Bench 8 x", "Bench", "x", []string{"reps@6 [8]"}, Set{Sets: 1, Reps: 8}},
-		{"Bench @60kg", "Bench @60kg", "", nil, Set{}},
+		{"Bench 8x60kg @8min", "Bench", "@8min", []string{"reps@6 [8]", "weight@8 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 	}
 	for _, tt := range tests {
 		l := ParseLine(tt.text)

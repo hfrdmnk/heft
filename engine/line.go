@@ -155,8 +155,21 @@ func (p *parser) effort(i int) (int, bool) {
 	if i >= len(s) {
 		return 0, false
 	}
-	j, scale := i+1, "rpe"
-	if s[i] != '@' {
+	scale := "rpe"
+	var j, end int
+	if s[i] == '@' {
+		// "@ 100 kg" means at 100 kg; only a number without a unit is effort.
+		op, ok := p.operand(skipSpace(s, i+1))
+		switch {
+		case !ok || op.list != nil:
+			return 0, false
+		case op.kind == Weight:
+			return op.span.End, p.weight(op)
+		case op.kind != 0:
+			return 0, false
+		}
+		j, end = op.number.Start, op.number.End
+	} else {
 		w := word(s, i)
 		switch lower(s[i:w]) {
 		case "rpe":
@@ -165,11 +178,13 @@ func (p *parser) effort(i int) (int, bool) {
 		default:
 			return 0, false
 		}
-		j = w
+		j = skipSpace(s, w)
+		end = number(s, j)
+		if end == j {
+			return 0, false
+		}
 	}
-	j = skipSpace(s, j)
-	end := number(s, j)
-	if end == j || p.has&hasEffort != 0 {
+	if p.has&hasEffort != 0 {
 		return 0, false
 	}
 	p.has |= hasEffort
@@ -215,6 +230,15 @@ func (p *parser) operand(i int) (operand, bool) {
 	if end == i {
 		return operand{}, false
 	}
+	// A comma is a decimal point only when a unit is glued to the number, as in 82,5kg; otherwise 8,5 is a
+	// reps list.
+	if end < len(s) && s[end] == ',' && digits(s, i) == end {
+		if e := digits(s, end+1); e > end+1 {
+			if kind, _, _ := unit(s[e:word(s, e)]); kind != 0 {
+				end = e
+			}
+		}
+	}
 	op := operand{span: Span{i, end}, number: Span{i, end}}
 	if end+1 < len(s) && s[end] == ',' && isDigit(s[end+1]) {
 		op.list = []Span{op.number}
@@ -228,26 +252,11 @@ func (p *parser) operand(i int) (operand, bool) {
 	}
 	j := skipSpace(s, end)
 	w := word(s, j)
-	var scale int64
-	switch lower(s[j:w]) {
-	case "kg", "kgs":
-		op.kind, op.unit = Weight, "kg"
-	case "lb", "lbs":
-		op.kind, op.unit = Weight, "lb"
-	case "s", "sec", "secs":
-		op.kind, op.unit, scale = Duration, "s", 1
-	case "min", "mins":
-		op.kind, op.unit, scale = Duration, "min", 60
-	case "h", "hr", "hrs":
-		op.kind, op.unit, scale = Duration, "h", 3600
-	case "m":
-		op.kind, op.unit, scale = Distance, "m", 1
-	case "k", "km":
-		op.kind, op.unit, scale = Distance, "km", 1000
-	default:
+	kind, name, scale := unit(s[j:w])
+	if kind == 0 {
 		return op, true
 	}
-	op.span.End = w
+	op.kind, op.unit, op.span.End = kind, name, w
 	if scale != 0 {
 		v, ok := whole(s[i:end], scale)
 		if !ok {
@@ -256,6 +265,28 @@ func (p *parser) operand(i int) (operand, bool) {
 		op.value = v
 	}
 	return op, true
+}
+
+// unit returns the kind and normalized name of a unit word, with the scale that converts it to seconds or
+// metres; weights have no scale.
+func unit(w string) (Kind, string, int64) {
+	switch lower(w) {
+	case "kg", "kgs":
+		return Weight, "kg", 0
+	case "lb", "lbs":
+		return Weight, "lb", 0
+	case "s", "sec", "secs":
+		return Duration, "s", 1
+	case "min", "mins":
+		return Duration, "min", 60
+	case "h", "hr", "hrs":
+		return Duration, "h", 3600
+	case "m":
+		return Distance, "m", 1
+	case "k", "km":
+		return Distance, "km", 1000
+	}
+	return 0, "", 0
 }
 
 // multiplier reads the x, × or * between two operands, spaces allowed around it, and returns where the
@@ -363,7 +394,13 @@ func (p *parser) weight(op operand) bool {
 		return false
 	}
 	p.has |= hasWeight
-	p.set.Weight, p.set.Unit = p.s[op.number.Start:op.number.End], op.unit
+	w := p.s[op.number.Start:op.number.End]
+	for i := 0; i < len(w); i++ {
+		if w[i] == ',' {
+			w = w[:i] + "." + w[i+1:]
+		}
+	}
+	p.set.Weight, p.set.Unit = w, op.unit
 	p.tokens = append(p.tokens, Token{Kind: Weight, Span: op.span, Number: op.number, Unit: op.unit})
 	return true
 }
@@ -417,7 +454,7 @@ func whole(num string, scale int64) (int, bool) {
 	var v, div int64 = 0, 1
 	fraction := false
 	for i := 0; i < len(num); i++ {
-		if num[i] == '.' {
+		if num[i] == '.' || num[i] == ',' {
 			fraction = true
 			continue
 		}
