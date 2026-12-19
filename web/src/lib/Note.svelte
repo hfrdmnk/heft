@@ -1,4 +1,5 @@
 <script lang="ts">
+    import { tick } from 'svelte';
     import type { Editor } from './editor.svelte';
     import { marks, type Mark } from './exercises';
     import Icon from './Icon.svelte';
@@ -45,24 +46,37 @@
         }));
     }
 
-    /** When the keyboard, the row or a new line changes the space, the caret's line moves back into view. */
-    function keepCaretInView(lines: HTMLElement) {
+    function scrollerOf(lines: HTMLElement) {
         let box = lines.parentElement;
         while (box && getComputedStyle(box).overflowY !== 'auto') box = box.parentElement;
-        if (!box) return;
-        const scroller = box;
-        const observer = new ResizeObserver(() => {
-            const line = editor.focused ? lines.querySelector('.caret')?.closest('.line') : undefined;
-            if (!line) return;
-            const { top, bottom } = line.getBoundingClientRect();
-            const view = scroller.getBoundingClientRect();
-            const fade = 28;
-            if (bottom > view.bottom) scroller.scrollTop += bottom - view.bottom;
-            else if (top < view.top + fade) scroller.scrollTop -= view.top + fade - top;
-        });
+        return box;
+    }
+
+    function reveal(lines: HTMLElement) {
+        const line = editor.focused ? lines.querySelector('.caret')?.closest('.line') : undefined;
+        const scroller = scrollerOf(lines);
+        if (!line || !scroller) return;
+        const { top, bottom } = line.getBoundingClientRect();
+        const view = scroller.getBoundingClientRect();
+        const fade = 28;
+        if (bottom > view.bottom) scroller.scrollTop += bottom - view.bottom;
+        else if (top < view.top + fade) scroller.scrollTop -= view.top + fade - top;
+    }
+
+    /** When the keyboard, the row or a new line changes the space, the caret's line moves back into view. */
+    function keepCaretInView(lines: HTMLElement) {
+        const scroller = scrollerOf(lines);
+        if (!scroller) return;
+        const observer = new ResizeObserver(() => reveal(lines));
         observer.observe(scroller);
         observer.observe(lines);
         return () => observer.disconnect();
+    }
+
+    /** Return and the row move the caret without typing, so the note follows it there too. */
+    async function followCaret(lines: HTMLElement, caret: number) {
+        await tick();
+        if (caret === editor.caret) reveal(lines);
     }
 
     function timer(line: Line) {
@@ -90,9 +104,10 @@
         autocorrect="off"
         spellcheck="false"
         oninput={(event) => editor.input(event)}
+        onkeydown={(event) => editor.keydown(event)}
         onfocus={() => editor.focus()}
         onblur={() => editor.blur()}></textarea>
-    <div class="lines" {@attach keepCaretInView}>
+    <div class="lines" {@attach keepCaretInView} {@attach (lines) => void followCaret(lines, editor.caret)}>
         {#each editor.lines as line, index (index)}
             <div class={['line', { planned: decorate && line.planned }]}>
                 {#if index === editor.lines.length - 1 && !line.text}
