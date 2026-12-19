@@ -13,6 +13,7 @@ import (
 	"github.com/bluesky-social/indigo/atproto/atcrypto"
 	"github.com/bluesky-social/indigo/atproto/atdata"
 	"github.com/bluesky-social/indigo/atproto/auth/oauth"
+	"github.com/bluesky-social/indigo/atproto/identity"
 	"github.com/bluesky-social/indigo/atproto/lexicon"
 	"github.com/bluesky-social/indigo/atproto/syntax"
 	"go.laravel.com/laraveltest"
@@ -34,6 +35,12 @@ type fakePDS struct {
 	mu      sync.Mutex
 	spaces  []string
 	records map[string]map[string]json.RawMessage
+	// calls counts requests by path.
+	calls map[string]int
+	// noSpaces makes the fake answer like a PDS without private spaces.
+	noSpaces bool
+	// rateLimited makes the fake refuse writes like a PDS whose write limit is used up.
+	rateLimited bool
 }
 
 func newFakePDS(t *testing.T, did string) *fakePDS {
@@ -44,13 +51,18 @@ func newFakePDS(t *testing.T, did string) *fakePDS {
 		t.Fatal(err)
 	}
 
-	pds := &fakePDS{t: t, did: did, catalog: catalog, records: map[string]map[string]json.RawMessage{}}
+	pds := &fakePDS{t: t, did: did, catalog: catalog, records: map[string]map[string]json.RawMessage{}, calls: map[string]int{}}
 	mux := http.NewServeMux()
+	mux.HandleFunc("POST /oauth/token", pds.token)
 	mux.HandleFunc("POST /xrpc/com.atproto.space.createSpace", pds.createSpace)
 	mux.HandleFunc("GET /xrpc/com.atproto.space.listRecords", pds.listRecords)
-	mux.HandleFunc("GET /xrpc/com.atproto.space.getRecord", pds.getRecord)
 	mux.HandleFunc("POST /xrpc/com.atproto.space.applyWrites", pds.applyWrites)
-	server := httptest.NewServer(mux)
+	server := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		pds.mu.Lock()
+		pds.calls[r.URL.Path]++
+		pds.mu.Unlock()
+		mux.ServeHTTP(w, r)
+	}))
 	t.Cleanup(server.Close)
 	pds.url = server.URL
 
@@ -125,7 +137,58 @@ func (p *fakePDS) record(collection, key string) map[string]any {
 	return record
 }
 
+// startLogin returns the state of a login that the fake PDS's authorization
+// server is about to send back to the callback, with the code "code".
+func (p *fakePDS) startLogin(client *laraveltest.Client) string {
+	p.t.Helper()
+
+	app := services.From(client.Context()).ATProto
+	app.Client = http.DefaultClient
+	directory := identity.NewMockDirectory()
+	directory.Insert(identity.Identity{
+		DID:      syntax.DID(p.did),
+		Handle:   "lifter.example",
+		Services: map[string]identity.ServiceEndpoint{"atproto_pds": {Type: "AtprotoPersonalDataServer", URL: p.url}},
+	})
+	app.Dir = directory
+
+	dpopKey, err := atcrypto.GeneratePrivateKeyP256()
+	if err != nil {
+		p.t.Fatal(err)
+	}
+	accountDID := syntax.DID(p.did)
+	err = atproto.Store{}.SaveAuthRequestInfo(client.Context(), oauth.AuthRequestData{
+		State:                   "login-state",
+		AuthServerURL:           p.url,
+		AccountDID:              &accountDID,
+		Scopes:                  []string{"atproto"},
+		AuthServerTokenEndpoint: p.url + "/oauth/token",
+		PKCEVerifier:            "verifier",
+		DPoPPrivateKeyMultibase: dpopKey.Multibase(),
+	})
+	if err != nil {
+		p.t.Fatal(err)
+	}
+
+	return "login-state"
+}
+
+func (p *fakePDS) token(w http.ResponseWriter, r *http.Request) {
+	if r.FormValue("code") != "code" {
+		xrpcError(w, "invalid_grant", "unknown code")
+		return
+	}
+	writeJSON(w, map[string]any{
+		"sub": p.did, "scope": atproto.Scope, "token_type": "DPoP", "expires_in": 3600,
+		"access_token": "access", "refresh_token": "refresh",
+	})
+}
+
 func (p *fakePDS) createSpace(w http.ResponseWriter, r *http.Request) {
+	if p.noSpaces {
+		xrpcErrorStatus(w, http.StatusNotImplemented, "MethodNotImplemented", "Method Not Implemented")
+		return
+	}
 	var input struct {
 		SpaceType string `json:"spaceType"`
 		Skey      string `json:"skey"`
@@ -192,23 +255,11 @@ func (p *fakePDS) listRecords(w http.ResponseWriter, r *http.Request) {
 	writeJSON(w, page)
 }
 
-func (p *fakePDS) getRecord(w http.ResponseWriter, r *http.Request) {
-	query := r.URL.Query()
-	if !p.checkTarget(w, query.Get("space"), query.Get("repo")) {
-		return
-	}
-
-	p.mu.Lock()
-	defer p.mu.Unlock()
-	value, ok := p.records[query.Get("collection")][query.Get("rkey")]
-	if !ok {
-		xrpcError(w, "RecordNotFound", "")
-		return
-	}
-	writeJSON(w, map[string]any{"value": value})
-}
-
 func (p *fakePDS) applyWrites(w http.ResponseWriter, r *http.Request) {
+	if p.rateLimited {
+		xrpcErrorStatus(w, http.StatusTooManyRequests, "RateLimitExceeded", "Rate Limit Exceeded")
+		return
+	}
 	var input struct {
 		Space  string `json:"space"`
 		Repo   string `json:"repo"`
@@ -293,8 +344,12 @@ func (p *fakePDS) validate(collection string, value json.RawMessage) error {
 }
 
 func xrpcError(w http.ResponseWriter, name, message string) {
+	xrpcErrorStatus(w, http.StatusBadRequest, name, message)
+}
+
+func xrpcErrorStatus(w http.ResponseWriter, status int, name, message string) {
 	w.Header().Set("Content-Type", "application/json")
-	w.WriteHeader(http.StatusBadRequest)
+	w.WriteHeader(status)
 	_ = json.NewEncoder(w).Encode(map[string]string{"error": name, "message": message})
 }
 

@@ -5,14 +5,18 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"net/http"
 	"slices"
+	"strconv"
 	"time"
 
 	"github.com/bluesky-social/indigo/atproto/atclient"
 	"github.com/bluesky-social/indigo/atproto/syntax"
+	"go.laravel.com/date"
+	"go.laravel.com/db"
 	"go.laravel.com/validation"
 	"go.laravel.com/validation/rule"
-	"golang.org/x/sync/errgroup"
+	"go.laravel.com/web"
 	"heft/engine"
 )
 
@@ -112,7 +116,9 @@ type lineRecord struct {
 	Position    int    `json:"position"`
 	UpdatedAt   string `json:"updatedAt"`
 	Name        string `json:"name,omitempty"`
+	Sets        int    `json:"sets,omitempty"`
 	Reps        int    `json:"reps,omitempty"`
+	SetReps     []int  `json:"setReps,omitempty"`
 	Weight      string `json:"weight,omitempty"`
 	Unit        string `json:"unit,omitempty"`
 	Seconds     int    `json:"seconds,omitempty"`
@@ -128,6 +134,10 @@ type routineRecord struct {
 	UpdatedAt string   `json:"updatedAt"`
 }
 
+// ErrSpacesUnsupported reports a PDS that refused to create the workout log
+// space, such as one that doesn't implement private spaces yet.
+var ErrSpacesUnsupported = errors.New("atproto: the PDS can't create private spaces")
+
 // CreateLogSpace creates the account's workout log space unless it has one.
 func CreateLogSpace(ctx context.Context, pds *atclient.APIClient) error {
 	err := pds.Post(ctx, "com.atproto.space.createSpace", map[string]any{
@@ -137,6 +147,9 @@ func CreateLogSpace(ctx context.Context, pds *atclient.APIClient) error {
 	}, nil)
 	if isAPIError(err, "SpaceAlreadyExists") {
 		return nil
+	}
+	if isRefusal(err) {
+		return fmt.Errorf("%w: %w", ErrSpacesUnsupported, err)
 	}
 	if err != nil {
 		return fmt.Errorf("creating the workout log space: %w", err)
@@ -175,49 +188,60 @@ func PullLog(ctx context.Context, pds *atclient.APIClient) (Log, error) {
 }
 
 // PushLog writes changes to the workout log. A record edited later elsewhere
-// keeps that edit, and PushLog returns it so the web app can take it.
-func PushLog(ctx context.Context, pds *atclient.APIClient, changes Changes) (Log, error) {
-	newer := Log{Lines: []Line{}, Routines: []Routine{}}
+// keeps that edit, and a record deleted after the change was made stays
+// deleted. PushLog returns both kinds so the web app can take them.
+func PushLog(ctx context.Context, pds *atclient.APIClient, changes Changes) (Changes, error) {
+	kept := Changes{Lines: []Line{}, Routines: []Routine{}, Deleted: Deleted{Lines: []string{}, Routines: []string{}}}
 
-	lines, err := getRecords[lineRecord](ctx, pds, LineCollection, keys(changes.Lines, func(l Line) string { return l.Key }))
+	lines, err := listRecords[lineRecord](ctx, pds, LineCollection)
 	if err != nil {
-		return Log{}, err
+		return Changes{}, err
 	}
-	routines, err := getRecords[routineRecord](ctx, pds, RoutineCollection, keys(changes.Routines, func(r Routine) string { return r.Key }))
+	routines, err := listRecords[routineRecord](ctx, pds, RoutineCollection)
 	if err != nil {
-		return Log{}, err
+		return Changes{}, err
 	}
-	deletedLines, err := getRecords[lineRecord](ctx, pds, LineCollection, changes.Deleted.Lines)
+	tombstones, err := findTombstones(ctx, *pds.AccountDID, changes)
 	if err != nil {
-		return Log{}, err
-	}
-	deletedRoutines, err := getRecords[routineRecord](ctx, pds, RoutineCollection, changes.Deleted.Routines)
-	if err != nil {
-		return Log{}, err
+		return Changes{}, err
 	}
 
 	var writes []write
 	for _, line := range changes.Lines {
 		stored, exists := lines[line.Key]
-		if exists && stored.editedAfter(line.UpdatedAt) {
-			newer.Lines = append(newer.Lines, stored.line(line.Key))
-			continue
+		switch {
+		case exists && stored.editedAfter(line.UpdatedAt):
+			kept.Lines = append(kept.Lines, stored.line(line.Key))
+		case !exists && tombstones.deletedAfter(LineCollection, line.Key, line.UpdatedAt):
+			kept.Deleted.Lines = append(kept.Deleted.Lines, line.Key)
+		default:
+			writes = append(writes, put(exists, LineCollection, line.Key, newLineRecord(line)))
 		}
-		writes = append(writes, put(exists, LineCollection, line.Key, newLineRecord(line)))
 	}
 	for _, routine := range changes.Routines {
 		stored, exists := routines[routine.Key]
-		if exists && stored.editedAfter(routine.UpdatedAt) {
-			newer.Routines = append(newer.Routines, stored.routine(routine.Key))
-			continue
+		switch {
+		case exists && stored.editedAfter(routine.UpdatedAt):
+			kept.Routines = append(kept.Routines, stored.routine(routine.Key))
+		case !exists && tombstones.deletedAfter(RoutineCollection, routine.Key, routine.UpdatedAt):
+			kept.Deleted.Routines = append(kept.Deleted.Routines, routine.Key)
+		default:
+			writes = append(writes, put(exists, RoutineCollection, routine.Key, newRoutineRecord(routine)))
 		}
-		writes = append(writes, put(exists, RoutineCollection, routine.Key, newRoutineRecord(routine)))
 	}
-	for key := range deletedLines {
-		writes = append(writes, write{Type: "com.atproto.space.applyWrites#delete", Collection: LineCollection, Rkey: key})
+	for _, key := range changes.Deleted.Lines {
+		if _, exists := lines[key]; exists {
+			writes = append(writes, write{Type: "com.atproto.space.applyWrites#delete", Collection: LineCollection, Rkey: key})
+		}
 	}
-	for key := range deletedRoutines {
-		writes = append(writes, write{Type: "com.atproto.space.applyWrites#delete", Collection: RoutineCollection, Rkey: key})
+	for _, key := range changes.Deleted.Routines {
+		if _, exists := routines[key]; exists {
+			writes = append(writes, write{Type: "com.atproto.space.applyWrites#delete", Collection: RoutineCollection, Rkey: key})
+		}
+	}
+
+	if err := saveTombstones(ctx, *pds.AccountDID, changes.Deleted); err != nil {
+		return Changes{}, err
 	}
 
 	// A PDS takes at most 200 writes at once...
@@ -228,17 +252,76 @@ func PushLog(ctx context.Context, pds *atclient.APIClient, changes Changes) (Log
 			"writes": batch,
 		}, nil)
 		if err != nil {
-			return Log{}, fmt.Errorf("writing to the workout log: %w", err)
+			return Changes{}, pdsError(err, "writing to the workout log")
 		}
 	}
 
-	return newer, nil
+	return kept, nil
+}
+
+// tombstones holds when records were deleted, by collection and key. Heft
+// keeps them in its database, since a deleted record leaves no trace in the
+// space to tell a stale edit from a new record...
+type tombstones map[recordRef]time.Time
+
+type recordRef struct{ collection, key string }
+
+func findTombstones(ctx context.Context, did syntax.DID, changes Changes) (tombstones, error) {
+	edited := append(keys(changes.Lines, func(l Line) string { return l.Key }), keys(changes.Routines, func(r Routine) string { return r.Key })...)
+
+	type row struct {
+		Collection string
+		Rkey       string
+		DeletedAt  time.Time
+	}
+	rows, err := db.Table("deleted_records").
+		WhereEq("did", did.String()).
+		WhereIn("rkey", edited).
+		Get[row](ctx)
+	if err != nil {
+		return nil, fmt.Errorf("reading deleted records: %w", err)
+	}
+
+	found := tombstones{}
+	for _, row := range rows {
+		found[recordRef{row.Collection, row.Rkey}] = row.DeletedAt
+	}
+
+	return found, nil
+}
+
+func (t tombstones) deletedAfter(collection, key string, editedAt time.Time) bool {
+	deletedAt, ok := t[recordRef{collection, key}]
+
+	return ok && deletedAt.After(editedAt)
+}
+
+func saveTombstones(ctx context.Context, did syntax.DID, deleted Deleted) error {
+	now := date.Now(ctx)
+
+	var rows []db.Values
+	for _, key := range deleted.Lines {
+		rows = append(rows, db.Values{"did": did.String(), "collection": LineCollection, "rkey": key, "deleted_at": now})
+	}
+	for _, key := range deleted.Routines {
+		rows = append(rows, db.Values{"did": did.String(), "collection": RoutineCollection, "rkey": key, "deleted_at": now})
+	}
+	if len(rows) == 0 {
+		return nil
+	}
+
+	_, err := db.Table("deleted_records").Upsert(ctx, rows, []string{"did", "collection", "rkey"}, []string{"deleted_at"})
+	if err != nil {
+		return fmt.Errorf("saving deleted records: %w", err)
+	}
+
+	return nil
 }
 
 func newLineRecord(l Line) lineRecord {
 	parsed := engine.ParseLine(l.Text)
 
-	return lineRecord{
+	record := lineRecord{
 		Type:        LineCollection,
 		Text:        l.Text,
 		Date:        l.Date,
@@ -254,6 +337,29 @@ func newLineRecord(l Line) lineRecord {
 		Effort:      parsed.Set.Effort,
 		EffortScale: parsed.Set.EffortScale,
 	}
+	if parsed.Set.Sets > 1 {
+		record.Sets = parsed.Set.Sets
+	}
+	if reps := listedReps(l.Text, parsed); len(reps) > 1 {
+		record.Reps, record.SetReps = 0, reps
+	}
+
+	return record
+}
+
+// listedReps returns the reps of each set of a line such as "Pull ups 8,8,7",
+// where the engine's Set holds only the first.
+func listedReps(text string, parsed engine.Line) []int {
+	var reps []int
+	for _, token := range parsed.Tokens {
+		if token.Kind == engine.Reps {
+			// The engine only reads whole reps, though it allows them written as 8.0...
+			n, _ := strconv.ParseFloat(text[token.Number.Start:token.Number.End], 64)
+			reps = append(reps, int(n))
+		}
+	}
+
+	return reps
 }
 
 func (r lineRecord) line(key string) Line {
@@ -320,7 +426,7 @@ func listRecords[T any](ctx context.Context, pds *atclient.APIClient, collection
 			} `json:"records"`
 		}
 		if err := pds.Get(ctx, "com.atproto.space.listRecords", params, &page); err != nil {
-			return nil, fmt.Errorf("listing %s: %w", collection, err)
+			return nil, pdsError(err, "listing "+collection)
 		}
 		for _, record := range page.Records {
 			records[record.Rkey] = record.Value
@@ -333,48 +439,6 @@ func listRecords[T any](ctx context.Context, pds *atclient.APIClient, collection
 	}
 }
 
-// getRecords reads the records of collection that exist among keys, by key.
-func getRecords[T any](ctx context.Context, pds *atclient.APIClient, collection string, keys []string) (map[string]T, error) {
-	values := make([]*T, len(keys))
-
-	group, ctx := errgroup.WithContext(ctx)
-	group.SetLimit(8)
-	for i, key := range keys {
-		group.Go(func() error {
-			var record struct {
-				Value T `json:"value"`
-			}
-			err := pds.Get(ctx, "com.atproto.space.getRecord", map[string]any{
-				"space":      logSpace(pds),
-				"repo":       pds.AccountDID.String(),
-				"collection": collection,
-				"rkey":       key,
-			}, &record)
-			if isAPIError(err, "RecordNotFound") {
-				return nil
-			}
-			if err != nil {
-				return fmt.Errorf("reading %s %s: %w", collection, key, err)
-			}
-			values[i] = &record.Value
-
-			return nil
-		})
-	}
-	if err := group.Wait(); err != nil {
-		return nil, err
-	}
-
-	records := map[string]T{}
-	for i, value := range values {
-		if value != nil {
-			records[keys[i]] = *value
-		}
-	}
-
-	return records, nil
-}
-
 func logSpace(pds *atclient.APIClient) string {
 	return string(syntax.NewSpaceRef(*pds.AccountDID, LogSpaceType, "self"))
 }
@@ -383,6 +447,28 @@ func isAPIError(err error, name string) bool {
 	apiErr, ok := errors.AsType[*atclient.APIError](err)
 
 	return ok && apiErr.Name == name
+}
+
+// pdsError describes err from the PDS. A rate limit stays a 429, so the web
+// app knows to push again later rather than treat it as a failure.
+func pdsError(err error, doing string) error {
+	if apiErr, ok := errors.AsType[*atclient.APIError](err); ok && apiErr.StatusCode == http.StatusTooManyRequests {
+		return &web.Error{Status: http.StatusTooManyRequests, Message: "Your server is limiting how fast Heft can sync. Try again later.", Err: err}
+	}
+
+	return fmt.Errorf("%s: %w", doing, err)
+}
+
+// isRefusal reports an answer that trying again won't change: a client error
+// other than a rate limit, or 501, which servers send for methods they lack.
+func isRefusal(err error) bool {
+	apiErr, ok := errors.AsType[*atclient.APIError](err)
+	if !ok {
+		return false
+	}
+
+	return apiErr.StatusCode == http.StatusNotImplemented ||
+		apiErr.StatusCode >= 400 && apiErr.StatusCode < 500 && apiErr.StatusCode != http.StatusTooManyRequests
 }
 
 func keys[T any](items []T, key func(T) string) []string {

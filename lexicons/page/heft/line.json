@@ -4,7 +4,7 @@
   "defs": {
     "main": {
       "type": "record",
-      "description": "One line of a day's workout notes, which stands for one set. Empty lines are kept too, since they group exercises.",
+      "description": "One line of a day's workout notes, which stands for one set, or for several when written as 3x10 or 8,8,7. Empty lines are kept too, since they group exercises.",
       "key": "tid",
       "record": {
         "type": "object",
@@ -44,7 +44,22 @@
             "maxLength": 2000,
             "maxGraphemes": 500
           },
-          "reps": { "type": "integer", "minimum": 0 },
+          "sets": {
+            "type": "integer",
+            "description": "How many sets the line stands for, as in 3x10 or 8,8,7. Absent for one set.",
+            "minimum": 1
+          },
+          "reps": {
+            "type": "integer",
+            "description": "The reps of each set. Absent when the line lists the sets' reps, as in 8,8,7.",
+            "minimum": 0
+          },
+          "setReps": {
+            "type": "array",
+            "description": "The reps of each set in order, when the line lists them, as in 8,8,7.",
+            "items": { "type": "integer", "minimum": 0 },
+            "maxLength": 250
+          },
           "weight": {
             "type": "string",
             "description": "The weight as a decimal number, such as \"82.5\". A string because records can't hold fractions.",

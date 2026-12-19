@@ -76,8 +76,9 @@ func (Store) DeleteAuthRequestInfo(ctx context.Context, state string) error {
 	return err
 }
 
-// Prune deletes auth requests that nobody finished and OAuth sessions that
-// went unused for longer than a confidential client's refresh token lives.
+// Prune deletes auth requests that nobody finished, OAuth sessions that went
+// unused for longer than a confidential client's refresh token lives, and
+// tombstones of records deleted that long ago.
 func Prune(ctx context.Context) error {
 	now := date.Now(ctx)
 
@@ -87,6 +88,11 @@ func Prune(ctx context.Context) error {
 	}
 
 	_, err = db.Table("oauth_sessions").WhereLt("updated_at", now.AddDate(0, 0, -180)).Delete(ctx)
+	if err != nil {
+		return err
+	}
+
+	_, err = db.Table("deleted_records").WhereLt("deleted_at", now.AddDate(0, 0, -180)).Delete(ctx)
 
 	return err
 }

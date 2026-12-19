@@ -32,10 +32,10 @@ func Update(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
-	newer, err := atproto.PushLog(r, pds, changes)
+	kept, err := atproto.PushLog(r, pds, changes)
 	if err != nil {
 		return web.Fail(err)
 	}
 
-	return web.JSON(newer)
+	return web.JSON(kept)
 }

@@ -10,5 +10,5 @@ import (
 
 func Schedule(ctx context.Context, s *schedule.Schedule) {
 	s.Command("inspire").Hourly()
-	s.Call("prune-oauth-data", atproto.Prune).Hourly()
+	s.Call("prune-stale-data", atproto.Prune).Hourly()
 }

@@ -2,6 +2,7 @@ package atprotologin
 
 import (
 	"errors"
+	"log/slog"
 	"net"
 	"net/http"
 
@@ -73,7 +74,17 @@ func Callback(r *web.Request) *web.Response {
 	if err != nil {
 		return web.Fail(err)
 	}
-	if err := atproto.CreateLogSpace(r, resumed.APIClient()); err != nil {
+	err = atproto.CreateLogSpace(r, resumed.APIClient())
+	if errors.Is(err, atproto.ErrSpacesUnsupported) {
+		if err := client.Logout(r, session.AccountDID, session.SessionID); err != nil {
+			slog.WarnContext(r, "revoking OAuth session failed", "did", session.AccountDID, "err", err)
+		}
+		slog.InfoContext(r, "login refused: no private spaces", "did", session.AccountDID, "err", err)
+
+		// A 403 is the error page that shows its message...
+		return web.Abortf(http.StatusForbidden, "Your server doesn't support private spaces yet, so Heft can't keep your workout log there. Heft keeps working in this browser without logging in.")
+	}
+	if err != nil {
 		return web.Fail(err)
 	}
 
