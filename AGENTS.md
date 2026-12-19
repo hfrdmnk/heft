@@ -14,6 +14,7 @@ Bun owns every JavaScript install; never npm. `bun fmt` runs from `web/`, with o
 
 - `web/`: `bun run check`, `bun run lint`, `bun fmt --check .`, `bun run build`
 - `server/` and `engine/`: `gofmt -l .`, `go vet ./...`, `go test ./...`
+- `engine/` also: `tinygo test ./...`, and `./build-wasm.sh`, which writes `dist/engine.wasm`
 
 ## Comments
 
