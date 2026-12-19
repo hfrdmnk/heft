@@ -56,6 +56,8 @@ export class Editor {
     picked: number | undefined = $state();
     /** Letters were typed into the name, so the row offers names even when the line has numbers. */
     typingName = $state(false);
+    /** The line being typed, which earns no trophy until return logs it or the caret leaves it. */
+    typed: number | undefined = $state();
 
     source: Source;
     suggests: boolean;
@@ -126,6 +128,7 @@ export class Editor {
         this.collapsed = selectionStart === selectionEnd;
         this.picked = undefined;
         const { index, start, line } = this.current;
+        this.typed = index;
         const letter = inputType.startsWith('insert') && /\p{L}/u.test(data ?? '');
         const digit = /\d/.test(data ?? '');
         this.typingName =
@@ -151,6 +154,7 @@ export class Editor {
         this.source.set(lines);
         this.picked = undefined;
         this.typingName = false;
+        this.typed = undefined;
         this.#select(lines.slice(0, next + 1).reduce((end, line) => end + line.text.length + 1, -1));
     }
 
@@ -161,6 +165,7 @@ export class Editor {
         if (selectionStart === this.caret) return;
         this.caret = selectionStart;
         this.typingName = false;
+        if (this.typed !== this.current.index) this.typed = undefined;
         const token = this.picked === undefined ? undefined : this.current.parsed.tokens[this.picked];
         const offset = this.caret - this.current.start;
         if (!token || offset < token.start || offset > token.end) this.picked = undefined;
@@ -174,6 +179,7 @@ export class Editor {
         this.focused = false;
         this.typingName = false;
         this.picked = undefined;
+        this.typed = undefined;
         if (this.lines.at(-1)?.text) this.source.set([...this.lines, { text: '' }]);
     }
 

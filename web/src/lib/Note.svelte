@@ -25,7 +25,13 @@
         first: 'Suggested for your first time',
     };
 
-    const noticed = $derived(decorate ? marks(editor.lines, history()) : []);
+    const noticed = $derived(
+        decorate
+            ? marks(editor.lines, history()).map((mark, index) =>
+                  mark === 'pr' && index === editor.typed ? undefined : mark,
+              )
+            : [],
+    );
 
     function pieces(line: Line, index: number) {
         const { nameEnd, tokens } = parseLine(line.text);
