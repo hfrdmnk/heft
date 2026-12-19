@@ -1,8 +1,9 @@
-// Command wasm exports engine.ParseLine for TinyGo's wasm-unknown target; engine/build-wasm.sh builds it.
+// Command wasm exports engine.ParseLine, engine.Suggest and engine.SuggestNames for TinyGo's wasm-unknown
+// target; engine/build-wasm.sh builds it.
 //
-// JavaScript calls _initialize once after instantiating the module. It passes a line by calling alloc with
-// its UTF-8 length, writing the bytes at the returned address and calling parse_line with the length.
-// parse_line returns the address and length of a JSON result packed into one i64. Spans in the result are
+// JavaScript calls _initialize once after instantiating the module. It passes text by calling alloc with
+// its UTF-8 length, writing the bytes at the returned address and calling an export with the length. Each
+// export returns the address and length of a JSON result packed into one i64. Spans in the result are
 // UTF-8 byte offsets.
 package main
 
@@ -36,6 +37,54 @@ func alloc(size uint32) uint32 {
 func parseLine(size uint32) uint64 {
 	line := engine.ParseLine(unsafe.String(unsafe.SliceData(input), size))
 	output = appendLine(output[:0], line)
+	return result()
+}
+
+// suggest reads the exercise name, today's page and earlier pages, newest first, separated by NUL bytes,
+// and returns the JSON suggestion like parse_line.
+//
+//go:wasmexport suggest
+func suggest(size uint32) uint64 {
+	text := unsafe.String(unsafe.SliceData(input), size)
+	var parts []string
+	for start, i := 0, 0; i <= len(text); i++ {
+		if i == len(text) || text[i] == 0 {
+			parts = append(parts, text[start:i])
+			start = i + 1
+		}
+	}
+	if len(parts) < 2 {
+		parts = append(parts, "")
+	}
+	s := engine.Suggest(parts[0], parts[1], parts[2:])
+	b := append(output[:0], `{"rule":"`...)
+	b = append(b, s.Rule.String()...)
+	b = append(b, `","icon":"`...)
+	b = append(b, s.Icon.String()...)
+	b = append(b, `","text":`...)
+	b = appendString(b, s.Text)
+	b = append(b, `,"set":`...)
+	b = appendSet(b, s.Set)
+	output = append(b, '}')
+	return result()
+}
+
+// suggestNames returns a JSON array of up to limit exercise names for the typed prefix, like parse_line.
+//
+//go:wasmexport suggest_names
+func suggestNames(size, limit uint32) uint64 {
+	b := append(output[:0], '[')
+	for i, name := range engine.SuggestNames(unsafe.String(unsafe.SliceData(input), size), int(limit)) {
+		if i > 0 {
+			b = append(b, ',')
+		}
+		b = appendString(b, name)
+	}
+	output = append(b, ']')
+	return result()
+}
+
+func result() uint64 {
 	return uint64(uintptr(unsafe.Pointer(unsafe.SliceData(output))))<<32 | uint64(len(output))
 }
 
@@ -63,8 +112,13 @@ func appendLine(b []byte, l engine.Line) []byte {
 		b = appendString(b, t.Unit)
 		b = append(b, '}')
 	}
-	s := l.Set
-	b = append(b, `],"set":{"sets":`...)
+	b = append(b, `],"set":`...)
+	b = appendSet(b, l.Set)
+	return append(b, '}')
+}
+
+func appendSet(b []byte, s engine.Set) []byte {
+	b = append(b, `{"sets":`...)
 	b = strconv.AppendInt(b, int64(s.Sets), 10)
 	b = append(b, `,"reps":`...)
 	b = strconv.AppendInt(b, int64(s.Reps), 10)
@@ -80,7 +134,7 @@ func appendLine(b []byte, l engine.Line) []byte {
 	b = appendString(b, s.Effort)
 	b = append(b, `,"effortScale":`...)
 	b = appendString(b, s.EffortScale)
-	return append(b, "}}"...)
+	return append(b, '}')
 }
 
 func appendSpan(b []byte, s engine.Span) []byte {
