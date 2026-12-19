@@ -20,7 +20,7 @@ func New(env *config.Env, app *laravel.App) Services {
 		ATProto: atproto.NewOAuth(
 			cfg.Name,
 			cfg.URL,
-			env.String("ATPROTO_OAUTH_SCOPE", "atproto transition:generic"),
+			atproto.Scope,
 			env.String("ATPROTO_OAUTH_PRIVATE_KEY"),
 		),
 	}

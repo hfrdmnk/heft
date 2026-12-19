@@ -69,6 +69,14 @@ func Callback(r *web.Request) *web.Response {
 		return web.Fail(err)
 	}
 
+	resumed, err := client.ResumeSession(r, session.AccountDID, session.SessionID)
+	if err != nil {
+		return web.Fail(err)
+	}
+	if err := atproto.CreateLogSpace(r, resumed.APIClient()); err != nil {
+		return web.Fail(err)
+	}
+
 	account, err := client.Dir.LookupDID(r, session.AccountDID)
 	if err != nil {
 		return web.Fail(err)

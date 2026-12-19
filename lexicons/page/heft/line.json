@@ -1,0 +1,76 @@
+{
+  "lexicon": 1,
+  "id": "page.heft.line",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "One line of a day's workout notes, which stands for one set. Empty lines are kept too, since they group exercises.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["text", "date", "status", "position", "updatedAt"],
+        "properties": {
+          "text": {
+            "type": "string",
+            "description": "The line exactly as written, such as \"Bench press 8x60kg @8\". Empty for a blank line.",
+            "maxLength": 2000,
+            "maxGraphemes": 500
+          },
+          "date": {
+            "type": "string",
+            "description": "The day the line belongs to, as YYYY-MM-DD in the time zone of whoever wrote it.",
+            "minLength": 10,
+            "maxLength": 10
+          },
+          "status": {
+            "type": "string",
+            "description": "Whether the set is still planned or was done.",
+            "knownValues": ["planned", "done"],
+            "maxLength": 32
+          },
+          "position": {
+            "type": "integer",
+            "description": "The line's place in its day, counting from 0.",
+            "minimum": 0
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the line was last edited. The latest edit of a line wins."
+          },
+          "name": {
+            "type": "string",
+            "description": "The exercise, as read from the text.",
+            "maxLength": 2000,
+            "maxGraphemes": 500
+          },
+          "reps": { "type": "integer", "minimum": 0 },
+          "weight": {
+            "type": "string",
+            "description": "The weight as a decimal number, such as \"82.5\". A string because records can't hold fractions.",
+            "maxLength": 16
+          },
+          "unit": {
+            "type": "string",
+            "description": "The weight's unit. Absent when the line gives a weight without one.",
+            "knownValues": ["kg", "lb"],
+            "maxLength": 16
+          },
+          "seconds": { "type": "integer", "minimum": 0 },
+          "metres": { "type": "integer", "minimum": 0 },
+          "effort": {
+            "type": "string",
+            "description": "The effort as a decimal number on effortScale, such as \"7.5\".",
+            "maxLength": 16
+          },
+          "effortScale": {
+            "type": "string",
+            "description": "rpe: rate of perceived exertion. rir: reps in reserve.",
+            "knownValues": ["rpe", "rir"],
+            "maxLength": 16
+          }
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "lexicon": 1,
+  "id": "page.heft.log",
+  "description": "A Heft workout log, kept in a personal space that only its owner and the apps they allow can read.",
+  "defs": {
+    "main": {
+      "type": "space",
+      "key": "literal:self",
+      "title": "Heft workout log",
+      "description": "Logged and planned sets, one record per line, and the routines they come from.",
+      "collections": ["page.heft.line", "page.heft.routine"]
+    }
+  }
+}

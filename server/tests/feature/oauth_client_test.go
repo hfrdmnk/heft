@@ -23,7 +23,7 @@ func TestTheClientMetadataDescribesAConfidentialClient(t *testing.T) {
 			"client_id":                       "https://heft.example/oauth/client-metadata.json",
 			"application_type":                "web",
 			"grant_types":                     []string{"authorization_code", "refresh_token"},
-			"scope":                           "atproto repo:app.heft.workout",
+			"scope":                           atproto.Scope,
 			"response_types":                  []string{"code"},
 			"redirect_uris":                   []string{"https://heft.example/oauth/callback"},
 			"token_endpoint_auth_method":      "private_key_jwt",
@@ -105,7 +105,6 @@ func confidentialClient(t *testing.T) (*laraveltest.Client, *atcrypto.PrivateKey
 	return tests.New(t, laraveltest.Env(map[string]string{
 		"APP_NAME":                  "Heft",
 		"APP_URL":                   "https://heft.example",
-		"ATPROTO_OAUTH_SCOPE":       "atproto repo:app.heft.workout",
 		"ATPROTO_OAUTH_PRIVATE_KEY": key.Multibase(),
 	})), key
 }

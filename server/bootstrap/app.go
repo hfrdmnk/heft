@@ -9,6 +9,7 @@ import (
 	"go.laravel.com/config"
 	"go.laravel.com/db"
 	"go.laravel.com/db/postgres"
+	"go.laravel.com/middleware"
 
 	"app/commands"
 	"app/database/migrations"
@@ -34,6 +35,11 @@ func Options() laravel.Options {
 			m.Web.Append(auth.Session[models.User]{})
 			// The web app calls /api from its own origin, logged in with its session cookie...
 			m.API = slices.Clone(m.Web)
+
+			// Workout notes sync exactly as written, spaces and blank lines included...
+			written := []string{"lines.*.text", "routines.*.title", "routines.*.lines.*"}
+			m.Replace(middleware.TrimStrings{Except: written})
+			m.Replace(middleware.ConvertEmptyStrings{Except: written})
 		},
 
 		Drivers:    []db.Driver{postgres.Driver},

@@ -1,0 +1,37 @@
+{
+  "lexicon": 1,
+  "id": "page.heft.routine",
+  "defs": {
+    "main": {
+      "type": "record",
+      "description": "A named list of lines to copy into a day.",
+      "key": "tid",
+      "record": {
+        "type": "object",
+        "required": ["title", "lines", "updatedAt"],
+        "properties": {
+          "title": {
+            "type": "string",
+            "maxLength": 400,
+            "maxGraphemes": 100
+          },
+          "lines": {
+            "type": "array",
+            "description": "The routine's lines exactly as written, blank ones included.",
+            "maxLength": 200,
+            "items": {
+              "type": "string",
+              "maxLength": 2000,
+              "maxGraphemes": 500
+            }
+          },
+          "updatedAt": {
+            "type": "string",
+            "format": "datetime",
+            "description": "When the routine was last edited. The latest edit wins."
+          }
+        }
+      }
+    }
+  }
+}

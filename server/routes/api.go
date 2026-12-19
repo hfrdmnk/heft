@@ -9,6 +9,7 @@ import (
 
 	"app/handlers/currentuser"
 	"app/handlers/sessions"
+	"app/handlers/workoutlog"
 )
 
 func API(route *routing.Router, cfg *config.Config) {
@@ -17,6 +18,8 @@ func API(route *routing.Router, cfg *config.Config) {
 	route.Middleware(auth.Authenticate{}).Group(func(route *routing.Router) {
 		route.Get("/user", currentuser.Show)
 		route.Delete("/session", sessions.Destroy)
+		route.Get("/log", workoutlog.Show)
+		route.Patch("/log", workoutlog.Update)
 	})
 }
 
