@@ -62,9 +62,9 @@ func TestSuggest(t *testing.T) {
 		// First-time estimates: best Epley one-rep max per other exercise from sets of 12 reps or fewer,
 		// converted by strength ratio, averaged by muscle overlap, 15% off, eight reps at RPE 8, rounded.
 		{"estimate weighs overlapping muscles", "Dumbbell bench press", "Overhead press 5x45kg",
-			[]string{"Bench press 5x100kg\nBench press 30x80kg\nBarbell curl 8x50kg"}, RuleEstimate, IconWand, "8x27.5kg"},
+			[]string{"Bench press 5x100kg\nBench press 30x80kg\nBarbell curl 8x70kg"}, RuleEstimate, IconWand, "8x27.5kg"},
 		{"estimate uses logged effort", "Dumbbell bench press", "", []string{"Bench press 5x100kg @8"}, RuleEstimate, IconWand, "8x32.5kg"},
-		{"estimate keeps the history's unit", "Dumbbell bench press", "", []string{"Bench press 5x225lb"}, RuleEstimate, IconWand, "8x65lb"},
+		{"estimate keeps the history's unit", "Dumbbell bench press", "", []string{"Bench press 5x215lb"}, RuleEstimate, IconWand, "8x65lb"},
 		{"a barbell estimate is at least the bar", "Barbell curl", "", []string{"Curls 8x10kg"}, RuleEstimate, IconWand, "8x20kg"},
 		{"no overlapping muscles, no estimate", "Barbell curl", "", []string{"Squat 5x100kg"}, RuleNone, IconNone, ""},
 		{"no estimate for bodyweight exercises", "Push ups", "", []string{"Bench press 5x100kg"}, RuleNone, IconNone, ""},

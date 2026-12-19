@@ -257,89 +257,88 @@ func overlap(x, y Exercise) int {
 		bits.OnesCount32(uint32(x.Primary&y.Secondary)) + bits.OnesCount32(uint32(x.Secondary&y.Primary))
 }
 
-// measuredRatios are intermediate male one-rep maxes in lb from Strength Level's community standards
-// (strengthlevel.com, December 2026). Only their ratios matter. Dumbbell weights are per dumbbell.
+// Strength ratios compare one-rep maxes between exercises, in units where the barbell bench press is 100;
+// only their ratios matter. Dumbbell and kettlebell values are per hand. Sources:
+//
+//   - OpenPowerlifting (public domain): medians over 777,189 raw male full-power entries in the
+//     2026-12-19 export, bench 0.658 and deadlift 1.157 of squat. This uses data from the OpenPowerlifting
+//     project, https://www.openpowerlifting.org; a copy is at https://data.openpowerlifting.org.
+//   - Seo et al. (2012), "Reliability of the one-repetition maximum test based on muscle group and gender",
+//     J Sports Sci Med 11(2):221-225: 15 trained men on Cybex machines, relative to their 98.6 kg chest
+//     press, taken as equal to the barbell bench press.
+//   - Lee, Chun and Lee (2025), "Comparison of one-repetition maximum (1RM) strength across sports among
+//     male national-level athletes in Korea", Int J Hum Mov Sports Sci 13(1):235-242,
+//     doi:10.13189/saj.2025.130125: 322 athletes, bench press 91.21 kg, prone barbell bench pull 80.67 kg,
+//     power clean 0.90 of bench press by bodyweight ratios.
+//   - Ribeiro et al. (2024), "Accuracy of 1RM prediction equations before and after resistance training in
+//     three different lifts", Int J Strength Cond (CC BY): 57 men after training, barbell arm curl 45.6 kg
+//     against bench press 79.9 kg.
+//   - Saeterbakken, van den Tillaar and Fimland (2011), J Sports Sci 29(5):533-538: dumbbell chest press 17%
+//     below the barbell for both dumbbells together. Saeterbakken and Fimland (2013), J Strength Cond Res
+//     27(7):1824-1831: standing dumbbell shoulder press 7% below the barbell.
 var measuredRatios = [...]struct {
-	name string
-	lb   float64
+	name  string
+	ratio float64
 }{
-	{"Barbell Bench Press - Medium Grip", 212},
-	{"Barbell Incline Bench Press - Medium Grip", 190},
-	{"Barbell Squat", 289},
-	{"Front Squat (Clean Grip)", 231},
-	{"Barbell Deadlift", 340},
-	{"Romanian Deadlift", 270},
-	{"Standing Military Press", 137},
-	{"Machine Shoulder (Military) Press", 162},
-	{"Bent Over Barbell Row", 192},
-	{"Seated Cable Rows", 186},
-	{"One-Arm Dumbbell Row", 91},
-	{"Wide-Grip Lat Pulldown", 180},
-	{"Barbell Curl", 99},
-	{"Preacher Curl", 96},
-	{"Dumbbell Bicep Curl", 46},
-	{"Hammer Curls", 50},
-	{"Dumbbell Bench Press", 85},
-	{"Dumbbell Flyes", 50},
-	{"Dumbbell Shoulder Press", 67},
-	{"Side Lateral Raise", 35},
-	{"Face Pull", 100},
-	{"Triceps Pushdown", 119},
-	{"EZ-Bar Skullcrusher", 92},
-	{"Leg Press", 500},
-	{"Leg Extensions", 219},
-	{"Lying Leg Curls", 140},
-	{"Seated Leg Curl", 176},
-	{"Barbell Hip Thrust", 309},
-	{"Barbell Lunge", 178},
-	{"Dumbbell Lunges", 63},
-	{"Goblet Squat", 88},
-	{"Standing Calf Raises", 302},
-	{"Seated Calf Raise", 200},
-	{"Dumbbell Shrug", 93},
-	{"Power Clean", 193},
+	{"Barbell Bench Press - Medium Grip", 100}, // OpenPowerlifting
+	{"Barbell Squat", 152},                     // OpenPowerlifting: 100 / 0.658
+	{"Barbell Deadlift", 176},                  // OpenPowerlifting: 152 × 1.157
+	{"Bent Over Barbell Row", 88},              // Lee 2025: prone bench pull
+	{"Power Clean", 90},                        // Lee 2025
+	{"Barbell Curl", 57},                       // Ribeiro 2024
+	{"Machine Bench Press", 100},               // Seo 2012
+	{"Machine Shoulder (Military) Press", 76},  // Seo 2012
+	{"Wide-Grip Lat Pulldown", 90},             // Seo 2012
+	{"Seated Cable Rows", 97},                  // Seo 2012: low row
+	{"Machine Bicep Curl", 57},                 // Seo 2012
+	{"Machine Triceps Extension", 50},          // Seo 2012
+	{"Leg Press", 161},                         // Seo 2012
+	{"Leg Extensions", 103},                    // Seo 2012
+	{"Seated Leg Curl", 104},                   // Seo 2012
+	{"Dumbbell Bench Press", 41.5},             // Saeterbakken 2011: 100 × 0.83 / 2
+	{"Dumbbell Shoulder Press", 35},            // Saeterbakken 2013: 76 × 0.93 / 2
 }
 
-// muscleRatios stand in for exercises without a measured ratio: a barbell lift's one-rep max in lb for each
-// primary muscle, isolation then compound, in the order of the Muscles constants. Most are measured lifts
-// above scaled to a barbell; abdominals, abductors, adductors, forearms, neck and the isolation values for
-// glutes, lats, lower back and middle back are guesses.
+// muscleRatios stand in for exercises without a measured ratio: a barbell or machine lift's ratio for each
+// primary muscle, isolation then compound, in the order of the Muscles constants. Values with a source
+// repeat a measured lift above; the others are our own rough estimates.
 var muscleRatios = [...][2]float64{
-	{100, 100}, // abdominals
-	{125, 125}, // abductors
-	{125, 125}, // adductors
-	{99, 99},   // biceps: barbell curl
-	{250, 250}, // calves: standing calf raise
-	{100, 212}, // chest: dumbbell fly, bench press
-	{70, 99},   // forearms
-	{150, 309}, // glutes: hip thrust
-	{150, 270}, // hamstrings: seated leg curl, Romanian deadlift
-	{100, 180}, // lats: lat pulldown
-	{150, 340}, // lower back: deadlift
-	{100, 192}, // middle back: barbell row
-	{50, 50},   // neck
-	{180, 289}, // quadriceps: leg extension, squat
-	{75, 137},  // shoulders: lateral raise, overhead press
-	{200, 200}, // traps: shrug
-	{92, 180},  // triceps: skull crusher, 85% of bench press
+	{45, 45},   // abdominals: estimate
+	{60, 60},   // abductors: estimate
+	{60, 60},   // adductors: estimate
+	{57, 57},   // biceps: curl (Ribeiro 2024, Seo 2012)
+	{100, 100}, // calves: estimate
+	{45, 100},  // chest: fly estimate; bench press (OpenPowerlifting)
+	{35, 35},   // forearms: estimate
+	{60, 150},  // glutes: estimates
+	{104, 140}, // hamstrings: leg curl (Seo 2012); estimate
+	{45, 90},   // lats: estimate; lat pulldown (Seo 2012)
+	{60, 176},  // lower back: estimate; deadlift (OpenPowerlifting)
+	{45, 88},   // middle back: estimate; row (Lee 2025)
+	{20, 20},   // neck: estimate
+	{103, 152}, // quadriceps: leg extension (Seo 2012); squat (OpenPowerlifting)
+	{30, 76},   // shoulders: estimate; shoulder press (Seo 2012)
+	{120, 120}, // traps: estimate
+	{50, 85},   // triceps: triceps extension (Seo 2012); estimate
 }
 
-// equipmentRatios scale muscleRatios from a barbell to other equipment, from the measured pairs above: a
-// dumbbell moves about 45% of the barbell lift, a machine about 120%. Equipment without a factor, such as
-// bands or body only, gets no estimate.
+// equipmentRatios scale muscleRatios to other equipment. A dumbbell or kettlebell is 0.44 of the barbell
+// lift per hand, the mean of Saeterbakken's chest press (0.415) and shoulder press (0.465); kettlebells
+// match dumbbells by assumption. Machines and cables count as the barbell lift, as in Seo 2012's chest
+// press. Equipment without a factor, such as bands or body only, gets no estimate.
 var equipmentRatios = [...]float64{
 	Barbell:     1,
 	EZCurlBar:   1,
-	Dumbbell:    0.45,
-	Kettlebells: 0.45,
+	Dumbbell:    0.44,
+	Kettlebells: 0.44,
 	Cable:       1,
-	Machine:     1.2,
+	Machine:     1,
 }
 
 func ratio(e Exercise) float64 {
 	for _, m := range measuredRatios {
 		if m.name == e.Name {
-			return m.lb
+			return m.ratio
 		}
 	}
 	if e.Primary == 0 || int(e.Equipment) >= len(equipmentRatios) {
