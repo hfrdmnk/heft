@@ -122,6 +122,8 @@
         display: flex;
         flex-direction: column;
         overflow: hidden;
+        /* iOS colors the status bar's band from what covers the top edge, and keeps the scrim's grey after it closes unless the app has a color of its own */
+        background: var(--bg);
     }
 
     /* The keyboard covers the home indicator */
