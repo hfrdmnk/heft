@@ -171,6 +171,35 @@ type roundTripFunc func(*http.Request) (*http.Response, error)
 
 func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
+func TestAccountsOutsideTheAlphaCantLogIn(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"ALPHA_ENABLED": "true", "ALPHA_ALLOWED_DIDS": "did:plc:invited"}))
+	pds := newFakePDS(t, did)
+	state := pds.startLogin(client)
+
+	client.WithSession(map[string]any{"atproto_oauth_state": state}).
+		Get("/oauth/callback?" + url.Values{"state": {state}, "iss": {pds.url}, "code": {"code"}}.Encode()).
+		AssertForbidden().
+		AssertSeeText("Heft is in a closed alpha").
+		AssertGuest()
+
+	client.AssertDatabaseMissing("users", db.Values{"did": did})
+	client.AssertDatabaseMissing("oauth_sessions", db.Values{"did": did})
+	if len(pds.spaces) != 0 {
+		t.Errorf("spaces = %v, want none for an account outside the alpha", pds.spaces)
+	}
+}
+
+func TestInvitedAccountsLogInDuringTheAlpha(t *testing.T) {
+	client := tests.New(t, laraveltest.Env(map[string]string{"ALPHA_ENABLED": "true", "ALPHA_ALLOWED_DIDS": "did:plc:invited, " + did}))
+	pds := newFakePDS(t, did)
+	state := pds.startLogin(client)
+
+	client.WithSession(map[string]any{"atproto_oauth_state": state}).
+		Get("/oauth/callback?" + url.Values{"state": {state}, "iss": {pds.url}, "code": {"code"}}.Encode()).
+		AssertRedirect("/").
+		AssertAuthenticated()
+}
+
 func TestGuestsCantLogOut(t *testing.T) {
 	client := tests.New(t)
 

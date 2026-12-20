@@ -5,6 +5,7 @@ import (
 	"log/slog"
 	"net"
 	"net/http"
+	"slices"
 
 	"github.com/bluesky-social/indigo/atproto/auth/oauth"
 	"go.laravel.com/auth"
@@ -73,6 +74,15 @@ func Callback(r *web.Request) *web.Response {
 	}
 	if err != nil {
 		return web.Fail(err)
+	}
+
+	if alpha := services.From(r).AlphaDIDs; alpha != nil && !slices.Contains(alpha, session.AccountDID) {
+		if err := client.Logout(r, session.AccountDID, session.SessionID); err != nil {
+			slog.WarnContext(r, "revoking OAuth session failed", "did", session.AccountDID, "err", err)
+		}
+		slog.InfoContext(r, "login refused: not in the alpha", "did", session.AccountDID)
+
+		return web.Abortf(http.StatusForbidden, "Heft is in a closed alpha, and this account isn't invited yet. Heft keeps working in this browser without logging in.")
 	}
 
 	resumed, err := client.ResumeSession(r, session.AccountDID, session.SessionID)
