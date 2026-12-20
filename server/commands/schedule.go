@@ -4,11 +4,7 @@ import (
 	"context"
 
 	"go.laravel.com/schedule"
-
-	"app/atproto"
 )
 
-func Schedule(ctx context.Context, s *schedule.Schedule) {
-	s.Command("inspire").Hourly()
-	s.Call("prune-stale-data", atproto.Prune).Hourly()
-}
+// Schedule stays empty: Heft hibernates on Laravel Cloud, and a scheduled task would wake it.
+func Schedule(ctx context.Context, s *schedule.Schedule) {}

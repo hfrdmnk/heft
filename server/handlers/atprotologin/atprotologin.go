@@ -111,6 +111,11 @@ func Callback(r *web.Request) *web.Response {
 	}
 	r.Session().Put(atproto.SessionKey, session.SessionID)
 
+	// Pruning on login rather than on a schedule leaves nothing to wake the app while it hibernates.
+	if err := atproto.Prune(r); err != nil {
+		slog.WarnContext(r, "pruning stale OAuth data failed", "err", err)
+	}
+
 	return web.Redirect("/")
 }
 
