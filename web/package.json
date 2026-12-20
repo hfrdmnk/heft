@@ -6,8 +6,8 @@
   "scripts": {
     "dev": "concurrently --kill-others --names server,vite --prefix-colors blue,magenta \"bun run dev:server\" \"bun run dev:vite\"",
     "dev:server": "cd ../server && go run github.com/air-verse/air@v1.67.4",
-    "dev:vite": "vite",
-    "build": "vite build",
+    "dev:vite": "../engine/build-wasm.sh && vite",
+    "build": "../engine/build-wasm.sh && vite build",
     "check": "svelte-check --tsconfig ./tsconfig.app.json --fail-on-warnings && tsc -p tsconfig.node.json",
     "lint": "eslint --max-warnings 0 ."
   },

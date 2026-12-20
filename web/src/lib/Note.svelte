@@ -1,9 +1,9 @@
 <script lang="ts">
     import { tick } from 'svelte';
     import type { Editor } from './editor.svelte';
-    import { marks, type Mark } from './exercises';
+    import { parseLine } from './engine';
+    import { marks, type Noticed } from './exercises';
     import Icon from './Icon.svelte';
-    import { parseLine } from './parse';
     import { history, type Line } from './store.svelte';
 
     let {
@@ -19,7 +19,7 @@
         onroutines?: () => void;
     } = $props();
 
-    const markLabels: Record<Mark, string> = {
+    const markLabels: Record<Noticed, string> = {
         pr: 'New PR',
         up: 'More than last time suggested',
         first: 'Suggested for your first time',
@@ -87,9 +87,9 @@
 
     function timer(line: Line) {
         if (!decorate) return;
-        const token = parseLine(line.text).tokens.find((token) => token.kind === 'duration' && token.unit !== ':');
+        const token = parseLine(line.text).tokens.find((token) => token.kind === 'duration' && token.unit);
         if (!token) return;
-        const unit = { s: 'second', sec: 'second', min: 'minute', h: 'hour' }[token.unit.toLowerCase()];
+        const unit = { s: 'second', min: 'minute', h: 'hour' }[token.unit];
         return `Start ${token.value} ${unit} timer`;
     }
 </script>
