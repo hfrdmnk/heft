@@ -7,6 +7,7 @@
 
     async function logIn(event: SubmitEvent) {
         event.preventDefault();
+        if (!handle.trim() || busy) return;
         const url = `/oauth/login?handle=${encodeURIComponent(handle.trim())}`;
         busy = true;
         error = '';
@@ -34,7 +35,8 @@
     {:else if account.user === null}
         <form onsubmit={logIn}>
             <label class="label" for="handle">Your handle</label>
-            <input
+            <!-- A textarea, so a long handle wraps instead of being cut off at the margin -->
+            <textarea
                 id="handle"
                 class="line"
                 bind:value={handle}
@@ -44,7 +46,11 @@
                 autocorrect="off"
                 spellcheck="false"
                 enterkeyhint="go"
-            />
+                onkeydown={(event) => {
+                    if (event.key !== 'Enter') return;
+                    event.preventDefault();
+                    event.currentTarget.form?.requestSubmit();
+                }}></textarea>
             <p class={['how', { error }]} aria-live="polite">
                 {error || 'Log in to keep your log in sync across devices. Until then it stays on this device.'}
             </p>
@@ -73,16 +79,21 @@
         color: var(--quiet);
     }
 
+    /* Lines of 24px padded to 44px, since iOS draws a textarea's caret as tall as its lines */
     .line {
         display: block;
         width: 100%;
-        height: var(--line);
-        padding: 0;
+        min-height: var(--line);
+        padding: 10px 0;
         border: 0;
+        border-radius: 0;
         outline: none;
         background: none;
         font: inherit;
-        line-height: var(--line);
+        line-height: 24px;
+        overflow-wrap: anywhere;
+        resize: none;
+        field-sizing: content;
         caret-color: var(--reps);
     }
 
