@@ -41,18 +41,28 @@
         scroller.scrollTop = scroller.scrollHeight;
         const visual = window.visualViewport;
         if (!visual) return;
-        const update = async () => {
+        const follow = async (top: number, height: number) => {
             const atEnd = scroller.scrollTop + scroller.clientHeight >= scroller.scrollHeight - 1;
-            viewport = { top: visual.offsetTop, height: visual.height };
+            viewport = { top, height };
             await tick();
             if (atEnd) scroller.scrollTop = scroller.scrollHeight;
+        };
+        const update = () => follow(visual.offsetTop, visual.height);
+        // Safari resizes the visual viewport only once the keyboard has slid away, about 440ms later, and its address
+        // bar would cover the note meanwhile. So the app takes the full height as soon as nothing that types has focus.
+        const keyboardClosing = (event: FocusEvent) => {
+            if (event.relatedTarget instanceof HTMLInputElement || event.relatedTarget instanceof HTMLTextAreaElement)
+                return;
+            follow(0, document.documentElement.clientHeight);
         };
         update();
         visual.addEventListener('resize', update);
         visual.addEventListener('scroll', update);
+        window.addEventListener('focusout', keyboardClosing);
         return () => {
             visual.removeEventListener('resize', update);
             visual.removeEventListener('scroll', update);
+            window.removeEventListener('focusout', keyboardClosing);
         };
     });
 
