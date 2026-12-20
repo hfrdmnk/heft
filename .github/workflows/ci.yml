@@ -67,6 +67,10 @@ jobs:
       - name: Check formatting
         run: test -z "$(gofmt -l server engine)" || { gofmt -l server engine; exit 1; }
 
+      - name: Check generated catalogue
+        working-directory: engine
+        run: go generate ./... && git diff --exit-code
+
       - name: Test engine
         working-directory: engine
         run: go vet ./... && go test ./...

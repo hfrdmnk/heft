@@ -1,0 +1,897 @@
+{"name":"3/4 Sit-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"90/90 Hamstring","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Ab Crunch Machine","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Ab Roller","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["shoulders"]}
+{"name":"Adductor","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Adductor/Groin","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Advanced Kettlebell Windmill","category":"strength","equipment":"kettlebells","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","shoulders"]}
+{"name":"Air Bike","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"All Fours Quad Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":["quadriceps"]}
+{"name":"Alternate Hammer Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Alternate Heel Touchers","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Alternate Incline Dumbbell Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Alternate Leg Diagonal Bound","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Alternating Cable Shoulder Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Alternating Deltoid Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Alternating Floor Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Alternating Hang Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["biceps","calves","forearms","glutes","lower back","traps"]}
+{"name":"Alternating Kettlebell Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Alternating Kettlebell Row","category":"strength","equipment":"kettlebells","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Alternating Renegade Row","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["abdominals","biceps","chest","lats","triceps"]}
+{"name":"Ankle Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Ankle On The Knee","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":[]}
+{"name":"Anterior Tibialis-SMR","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Anti-Gravity Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back","traps","triceps"]}
+{"name":"Aqua Jogging","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves"]}
+{"name":"Arm Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Arnold Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Around The Worlds","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Assault Runner","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","glutes"]}
+{"name":"Atlas Stone Trainer","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["biceps","forearms","glutes","hamstrings","quadriceps"]}
+{"name":"Atlas Stones","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["abdominals","adductors","biceps","calves","forearms","glutes","hamstrings","middle back","quadriceps","traps"]}
+{"name":"Axle Deadlift","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","middle back","quadriceps","traps"]}
+{"name":"Back Flyes - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back","triceps"]}
+{"name":"Backward Drag","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back"]}
+{"name":"Backward Medicine Ball Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Balance Board","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["calves"],"secondaryMuscles":["hamstrings","quadriceps"]}
+{"name":"Ball Leg Curl","category":"strength","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Band Assisted Pull-Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["abdominals","forearms","middle back"]}
+{"name":"Band Good Morning","category":"powerlifting","equipment":"bands","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Band Good Morning (Pull Through)","category":"powerlifting","equipment":"bands","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Band Hip Adductions","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Band Pull Apart","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back","traps"]}
+{"name":"Band Skull Crusher","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Barbell Ab Rollout","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["lower back","shoulders"]}
+{"name":"Barbell Ab Rollout - On Knees","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["lower back","shoulders"]}
+{"name":"Barbell Bench Press - Medium Grip","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Barbell Curls Lying Against An Incline","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Barbell Deadlift","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["glutes","hamstrings","quadriceps"],"secondaryMuscles":["calves","forearms","lats","lower back","middle back","traps"]}
+{"name":"Barbell Full Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Barbell Glute Bridge","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Barbell Guillotine Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Barbell Hack Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","hamstrings"]}
+{"name":"Barbell Hip Thrust","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Barbell Incline Bench Press - Medium Grip","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Barbell Incline Shoulder Raise","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest"]}
+{"name":"Barbell Lunge","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Barbell Rear Delt Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","lats","middle back"]}
+{"name":"Barbell Rollout from Bench","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","lats","shoulders"]}
+{"name":"Barbell Seated Calf Raise","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Barbell Shoulder Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","triceps"]}
+{"name":"Barbell Shrug","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":[]}
+{"name":"Barbell Shrug Behind The Back","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":["forearms","middle back"]}
+{"name":"Barbell Side Bend","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":["lower back"]}
+{"name":"Barbell Side Split Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings","lower back"]}
+{"name":"Barbell Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Barbell Squat To A Bench","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Barbell Step Ups","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Barbell Walking Lunge","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Battling Ropes","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","forearms"]}
+{"name":"Bear Crawl Sled Drags","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Behind Head Chest Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Bench Dips","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Bench Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Bench Press - Powerlifting","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","forearms","lats","shoulders"]}
+{"name":"Bench Press - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Bench Press with Chains","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","lats","shoulders"]}
+{"name":"Bench Sprint","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Bent-Arm Barbell Pullover","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["chest","lats","shoulders","triceps"]}
+{"name":"Bent-Arm Dumbbell Pullover","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["lats","shoulders","triceps"]}
+{"name":"Bent-Knee Hip Raise","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Bent Over Barbell Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"Bent Over Dumbbell Rear Delt Raise With Head On Bench","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Bent Over Low-Pulley Side Lateral","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["lower back","middle back","traps"]}
+{"name":"Bent Over One-Arm Long Bar Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","lower back","traps"]}
+{"name":"Bent Over Two-Arm Long Bar Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Bent Over Two-Dumbbell Row","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"Bent Over Two-Dumbbell Row With Palms In","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Bent Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","lower back","quadriceps","shoulders","triceps"]}
+{"name":"Bicycling","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Bicycling, Stationary","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Board Press","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","forearms","lats","shoulders"]}
+{"name":"Body-Up","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["abdominals","forearms"]}
+{"name":"Body Tricep Press","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Bodyweight Flyes","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Bodyweight Mid Row","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Bodyweight Squat","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Bodyweight Walking Lunge","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Bosu Ball Cable Crunch With Side Bends","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Bottoms-Up Clean From The Hang Position","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["forearms"],"secondaryMuscles":["biceps","shoulders"]}
+{"name":"Bottoms Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Box Jump (Multiple Response)","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","glutes","quadriceps"]}
+{"name":"Box Skip","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","glutes","quadriceps"]}
+{"name":"Box Squat","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Box Squat with Bands","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Box Squat with Chains","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Brachialis-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Bradford/Rocky Presses","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Burpees","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["chest","shoulders","abdominals","hamstrings","calves"]}
+{"name":"Butt-Ups","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Butt Kicks","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["quadriceps","calves"]}
+{"name":"Butt Lift (Bridge)","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Butterfly","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Cable Chest Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Cable Crossover","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Cable Crunch","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cable Deadlifts","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["forearms","glutes","hamstrings","lower back"]}
+{"name":"Cable Hammer Curls - Rope Attachment","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Cable Hip Adduction","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Cable Incline Pushdown","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Cable Incline Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Cable Internal Rotation","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Cable Iron Cross","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Cable Judo Flip","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cable Lying Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Cable One Arm Tricep Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Cable Preacher Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Cable Rear Delt Fly","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Cable Reverse Crunch","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cable Rope Overhead Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Cable Rope Rear-Delt Rows","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Cable Russian Twists","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cable Seated Crunch","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cable Seated Lateral Raise","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back","traps"]}
+{"name":"Cable Shoulder Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Cable Shrugs","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":[]}
+{"name":"Cable Wrist Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Calf-Machine Shoulder Shrug","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":[]}
+{"name":"Calf Press","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calf Press On The Leg Press Machine","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calf Raise On A Dumbbell","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calf Raises - With Bands","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calf Stretch Elbows Against Wall","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calf Stretch Hands Against Wall","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Calves-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Car Deadlift","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["forearms","glutes","hamstrings","lower back","traps"]}
+{"name":"Car Drivers","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms"]}
+{"name":"Carioca Quick Step","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":["abdominals","abductors","calves","glutes","hamstrings","quadriceps"]}
+{"name":"Cat Stretch","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["middle back","traps"]}
+{"name":"Catch and Overhead Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["abdominals","chest","shoulders"]}
+{"name":"Chain Handle Extension","category":"powerlifting","equipment":"other","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Chain Press","category":"powerlifting","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Chair Leg Extended Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors"]}
+{"name":"Chair Lower Back Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":["lower back"]}
+{"name":"Chair Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Chair Upper Body Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","chest"]}
+{"name":"Chest And Front Of Shoulder Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Chest Push from 3 point stance","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Chest Push (multiple response)","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Chest Push (single response)","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Chest Push with Run Release","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Chest Stretch on Stability Ball","category":"stretching","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Child's Pose","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","middle back"]}
+{"name":"Chin-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","forearms","middle back"]}
+{"name":"Chin To Chest Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":["traps"]}
+{"name":"Circus Bell","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms","glutes","hamstrings","lower back","traps","triceps"]}
+{"name":"Clean","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","forearms","glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Clean Deadlift","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["forearms","glutes","lower back","middle back","quadriceps","traps"]}
+{"name":"Clean Pull","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["forearms","glutes","hamstrings","lower back","traps"]}
+{"name":"Clean Shrug","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["forearms","shoulders"]}
+{"name":"Clean and Jerk","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","glutes","hamstrings","lower back","quadriceps","traps","triceps"]}
+{"name":"Clean and Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings","lower back","middle back","quadriceps","shoulders","traps","triceps"]}
+{"name":"Clean from Blocks","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders","traps"]}
+{"name":"Clock Push-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Close-Grip Barbell Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Close-Grip Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Close-Grip EZ-Bar Curl with Band","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Close-Grip EZ-Bar Press","category":"strength","equipment":"e-z curl bar","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Close-Grip EZ Bar Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Close-Grip Front Lat Pulldown","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Close-Grip Push-Up off of a Dumbbell","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["abdominals","chest","shoulders"]}
+{"name":"Close-Grip Standing Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Cocoons","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Conan's Wheel","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","biceps","calves","forearms","lower back","shoulders","traps"]}
+{"name":"Concentration Curls","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Cross-Body Crunch","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cross Body Hammer Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Cross Over - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["biceps","shoulders"]}
+{"name":"Reverse Lunge with Torso Rotation","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["abdominals","abductors","glutes","hamstrings","quadriceps"]}
+{"name":"Crucifix","category":"strongman","equipment":"other","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms"]}
+{"name":"Crunch - Hands Overhead","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Crunch - Legs On Exercise Ball","category":"strength","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Crunches","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Cuban Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Seated Spinal Twist","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["abductors","glutes"]}
+{"name":"Dead Bug","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Deadlift with Bands","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","middle back","quadriceps","traps"]}
+{"name":"Deadlift with Chains","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","middle back","quadriceps","traps"]}
+{"name":"Decline Barbell Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Decline Close-Grip Bench To Skull Crusher","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Decline Crunch","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Decline Dumbbell Bench Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Decline Dumbbell Flyes","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Decline Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Decline EZ Bar Triceps Extension","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Decline Oblique Crunch","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Decline Push-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Decline Reverse Crunch","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Decline Smith Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Deficit Deadlift","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","middle back","quadriceps","traps"]}
+{"name":"Depth Jump Leap","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Dip Machine","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Dips - Chest Version","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Dips - Triceps Version","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Donkey Calf Raises","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Double Kettlebell Alternating Hang Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["biceps","calves","forearms","glutes","lower back","quadriceps","traps"]}
+{"name":"Double Kettlebell Jerk","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"Double Kettlebell Push Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"Double Kettlebell Snatch","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["glutes","hamstrings","quadriceps"]}
+{"name":"Double Kettlebell Windmill","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","shoulders","triceps"]}
+{"name":"Double Leg Butt Kick","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Downward Facing Balance","category":"strength","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["abdominals","hamstrings"]}
+{"name":"Drag Curl","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Drop Push","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Dumbbell Alternate Bicep Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Dumbbell Bench Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Dumbbell Bench Press with Neutral Grip","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Dumbbell Bicep Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Dumbbell Clean","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","forearms","glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Dumbbell Floor Press","category":"powerlifting","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Dumbbell Flyes","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Dumbbell Incline Row","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","forearms","lats","shoulders"]}
+{"name":"Dumbbell Incline Shoulder Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Dumbbell Lunges","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Dumbbell Lying One-Arm Rear Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back"]}
+{"name":"Dumbbell Lying Pronation","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Dumbbell Lying Rear Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Dumbbell Lying Supination","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Dumbbell One-Arm Shoulder Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Dumbbell One-Arm Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Dumbbell One-Arm Upright Row","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","traps"]}
+{"name":"Dumbbell Prone Incline Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Dumbbell Raise","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps"]}
+{"name":"Dumbbell Rear Lunge","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Dumbbell Scaption","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Dumbbell Seated Box Jump","category":"plyometrics","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Dumbbell Seated One-Leg Calf Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Dumbbell Shoulder Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Dumbbell Shrug","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":[]}
+{"name":"Dumbbell Side Bend","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Dumbbell Squat","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Dumbbell Squat To A Bench","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Dumbbell Step Ups","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Dumbbell Tricep Extension -Pronated Grip","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Dynamic Back Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Dynamic Chest Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["middle back"]}
+{"name":"EZ-Bar Curl","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"EZ-Bar Skullcrusher","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["forearms"]}
+{"name":"Elbow Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Elbow to Knee","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Elbows Back","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Elevated Back Lunge","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Elevated Cable Rows","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["middle back","traps"]}
+{"name":"Elliptical Trainer","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Exercise Ball Crunch","category":"strength","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Exercise Ball Pull-In","category":"strength","equipment":"exercise ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Extended Range One-Arm Kettlebell Floor Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"External Rotation","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"External Rotation with Band","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"External Rotation with Cable","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Face Pull","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["middle back"]}
+{"name":"Fan Bike","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","shoulders","chest"]}
+{"name":"Farmer's Walk","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["forearms"],"secondaryMuscles":["abdominals","glutes","hamstrings","lower back","quadriceps","traps"]}
+{"name":"Fast Skipping","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Finger Curls","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Flat Bench Cable Flyes","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Flat Bench Leg Pull-In","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Flat Bench Lying Leg Raise","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Flexor Incline Dumbbell Curls","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Floor Glute-Ham Raise","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Floor Press","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Floor Press with Chains","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Flutter Kicks","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Foot-SMR","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Forward Drag with Press","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["calves","glutes","hamstrings","quadriceps","shoulders","triceps"]}
+{"name":"Frankenstein Squat","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings"]}
+{"name":"Freehand Jump Squat","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Frog Hops","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Frog Sit-Ups","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Front Barbell Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Front Barbell Squat To A Bench","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Front Box Jump","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","glutes","quadriceps"]}
+{"name":"Front Cable Raise","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Front Cone Hops (or hurdle hops)","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Front Dumbbell Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Front Incline Dumbbell Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Front Leg Raises","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Front Plate Raise","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Front Raise And Pullover","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["lats","shoulders","triceps"]}
+{"name":"Front Squat (Clean Grip)","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","glutes","hamstrings"]}
+{"name":"Front Squats With Two Kettlebells","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Front Two-Dumbbell Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Full Range-Of-Motion Lat Pulldown","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Gironda Sternum Chins","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Glute Ham Raise","category":"powerlifting","equipment":"machine","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Glute Kickback","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Goblet Squat","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders"]}
+{"name":"Good Morning","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abdominals","glutes","lower back"]}
+{"name":"Good Morning off Pins","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abdominals","glutes","lower back"]}
+{"name":"Gorilla Chin/Crunch","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Groin and Back Stretch","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Groiners","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Hack Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Hammer Curls","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Hammer Grip Incline DB Bench Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Hamstring-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Hamstring Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Handstand Push-Ups","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Hang Clean","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","shoulders","traps"]}
+{"name":"Hang Clean - Below the Knees","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","shoulders","traps"]}
+{"name":"Hang Snatch","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abdominals","calves","forearms","glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Hang Snatch - Below Knees","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abdominals","calves","forearms","glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Hanging Bar Good Morning","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abdominals","glutes","lower back"]}
+{"name":"Hanging Leg Raise","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Hanging Pike","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Heaving Snatch Balance","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","forearms","glutes","hamstrings","shoulders","triceps"]}
+{"name":"Heavy Bag Thrust","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"High Cable Curls","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"High Knees","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","abdominals"]}
+{"name":"Hiking","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","glutes"]}
+{"name":"Hill Sprints","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","calves","hamstrings"]}
+{"name":"Hip Circles (prone)","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abductors"],"secondaryMuscles":["adductors"]}
+{"name":"Hip Extension with Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Hip Flexion with Band","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Hip Lift with Band","category":"powerlifting","equipment":"bands","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Hug A Ball","category":"stretching","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["lower back"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Hug Knees To Chest","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes"]}
+{"name":"Hurdle Hops","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Hyperextensions (Back Extensions)","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Hyperextensions With No Hyperextension Bench","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"IT Band and Glute Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["abductors"],"secondaryMuscles":[]}
+{"name":"Iliotibial Tract-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["abductors"],"secondaryMuscles":[]}
+{"name":"Inchworm","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Incline Barbell Triceps Extension","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["forearms"]}
+{"name":"Incline Bench Pull","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["lats","shoulders"]}
+{"name":"Incline Cable Chest Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Incline Cable Flye","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Incline Dumbbell Bench With Palms Facing In","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Incline Dumbbell Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Incline Dumbbell Flyes","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Incline Dumbbell Flyes - With A Twist","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Incline Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Incline Hammer Curls","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Incline Inner Biceps Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Incline Push-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Incline Push-Up Close-Grip","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Incline Push-Up Depth Jump","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Incline Push-Up Medium","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Incline Push-Up Reverse Grip","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Incline Push-Up Wide","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Intermediate Groin Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Intermediate Hip Flexor and Quad Stretch","category":"stretching","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Internal Rotation with Band","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Inverted Row","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["lats"]}
+{"name":"Inverted Row with Straps","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Iron Cross","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","glutes","hamstrings","lower back","quadriceps","traps"]}
+{"name":"Iron Crosses (stretch)","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Isometric Chest Squeezes","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Isometric Neck Exercise - Front And Back","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Isometric Neck Exercise - Sides","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Isometric Wipers","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"JM Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Jackknife Sit-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Janda Sit-Up","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Jefferson Squats","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back","traps"]}
+{"name":"Jerk Balance","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["glutes","hamstrings","quadriceps","triceps"]}
+{"name":"Jerk Dip Squat","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves"]}
+{"name":"Jogging, Treadmill","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Jumping Jacks","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","shoulders"]}
+{"name":"Keg Load","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["abdominals","biceps","calves","forearms","glutes","hamstrings","middle back","quadriceps","shoulders","traps"]}
+{"name":"Kettlebell Arnold Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Kettlebell Dead Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back","quadriceps","traps"]}
+{"name":"Kettlebell Figure 8","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["hamstrings","shoulders"]}
+{"name":"Kettlebell Halo","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["traps","middle back","abdominals","triceps"]}
+{"name":"Kettlebell Halo with Overhead Extension","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders","triceps"],"secondaryMuscles":["traps","middle back","abdominals"]}
+{"name":"Kettlebell Hang Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back","shoulders","traps"]}
+{"name":"Kettlebell One-Legged Deadlift","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Kettlebell Overhead Triceps Extension","category":"strength","equipment":"kettlebells","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["shoulders","abdominals"]}
+{"name":"Kettlebell Pass Between The Legs","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","shoulders"]}
+{"name":"Kettlebell Pirate Ships","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals"]}
+{"name":"Kettlebell Pistol Squat","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders"]}
+{"name":"Kettlebell Seated Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Kettlebell Seesaw Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Kettlebell Sumo High Pull","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["adductors","glutes","hamstrings","quadriceps","shoulders"]}
+{"name":"Kettlebell Thruster","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["quadriceps","triceps"]}
+{"name":"Kettlebell Turkish Get-Up (Lunge style)","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","hamstrings","quadriceps","triceps"]}
+{"name":"Kettlebell Turkish Get-Up (Squat style)","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","calves","hamstrings","quadriceps","triceps"]}
+{"name":"Kettlebell Windmill","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","hamstrings","shoulders","triceps"]}
+{"name":"Kickboard Swimming","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Kipping Muscle Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["abdominals","biceps","forearms","middle back","shoulders","traps","triceps"]}
+{"name":"Knee Across The Body","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["abductors","lower back"]}
+{"name":"Knee Circles","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["calves"],"secondaryMuscles":["hamstrings","quadriceps"]}
+{"name":"Knee/Hip Raise On Parallel Bars","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Knee Tuck Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","glutes","quadriceps"]}
+{"name":"Kneeling Arm Drill","category":"plyometrics","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals"]}
+{"name":"Kneeling Cable Crunch With Alternating Oblique Twists","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Kneeling Cable Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Kneeling Forearm Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Kneeling High Pulley Row","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Kneeling Hip Flexor","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":["quadriceps"]}
+{"name":"Kneeling Jump Squat","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["calves","hamstrings","quadriceps"]}
+{"name":"Kneeling Single-Arm High Pulley Row","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Kneeling Squat","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["abdominals","hamstrings","lower back"]}
+{"name":"Landmine 180's","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","lower back","shoulders"]}
+{"name":"Landmine Linear Jammer","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","calves","chest","hamstrings","quadriceps","triceps"]}
+{"name":"Lateral Bound","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":["abductors","calves","glutes","hamstrings","quadriceps"]}
+{"name":"Lateral Box Jump","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":["abductors","calves","glutes","hamstrings","quadriceps"]}
+{"name":"Lateral Cone Hops","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["adductors"],"secondaryMuscles":["abductors","calves","glutes","hamstrings","quadriceps"]}
+{"name":"Lateral Raise - With Bands","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Latissimus Dorsi-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Leg-Over Floor Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Leg-Up Hamstring Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Leg Extensions","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Leg Lift","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Leg Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Leg Pull-In","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Leverage Chest Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Leverage Deadlift","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Leverage Decline Chest Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Leverage High Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["lats"]}
+{"name":"Leverage Incline Chest Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Leverage Iso Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Leverage Shoulder Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Leverage Shrug","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":["forearms"]}
+{"name":"Linear 3-Part Start Technique","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","quadriceps"]}
+{"name":"Linear Acceleration Wall Drill","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","quadriceps"]}
+{"name":"Linear Depth Jump","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Log Lift","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","chest","glutes","hamstrings","lower back","middle back","quadriceps","traps","triceps"]}
+{"name":"London Bridges","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","forearms","middle back"]}
+{"name":"Looking At Ceiling","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Low Cable Crossover","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":["shoulders"]}
+{"name":"Low Cable Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Low Pulley Row To Neck","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","middle back","traps"]}
+{"name":"Lower Back-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["lower back"],"secondaryMuscles":[]}
+{"name":"Lower Back Curl","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Lunge Pass Through","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","quadriceps"]}
+{"name":"Lunge Sprint","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Lying Bent Leg Groin","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Lying Cable Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Lying Cambered Barbell Row","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","traps"]}
+{"name":"Lying Close-Grip Bar Curl On High Pulley","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Lying Close-Grip Barbell Triceps Extension Behind The Head","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Lying Close-Grip Barbell Triceps Press To Chin","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Lying Crossover","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["abductors"],"secondaryMuscles":[]}
+{"name":"Lying Dumbbell Tricep Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Lying Face Down Plate Neck Resistance","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Lying Face Up Plate Neck Resistance","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Lying Glute","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["abductors"]}
+{"name":"Lying Hamstring","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Lying High Bench Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Lying Leg Curls","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Lying Machine Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Lying One-Arm Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Lying Prone Quadriceps","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Lying Rear Delt Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Lying Supine Dumbbell Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Lying T-Bar Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Lying Triceps Press","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Machine Bench Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Machine Bicep Curl","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Machine Preacher Curls","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Machine Shoulder (Military) Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Machine Triceps Extension","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Medicine Ball Chest Pass","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Medicine Ball Full Twist","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["shoulders"]}
+{"name":"Medicine Ball Scoop Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","hamstrings","quadriceps"]}
+{"name":"Middle Back Shrug","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":[]}
+{"name":"Middle Back Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["abdominals","lats","lower back"]}
+{"name":"Mixed Grip Chin","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Monster Walk","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["abductors"],"secondaryMuscles":[]}
+{"name":"Mountain Climbers","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["chest","hamstrings","shoulders"]}
+{"name":"Moving Claw Series","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","quadriceps"]}
+{"name":"Muscle Snatch","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back","quadriceps","shoulders","triceps"]}
+{"name":"Muscle Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["abdominals","biceps","forearms","middle back","shoulders","traps","triceps"]}
+{"name":"Narrow Stance Hack Squats","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Narrow Stance Leg Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Narrow Stance Squats","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Natural Glute Ham Raise","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back"]}
+{"name":"Neck-SMR","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Neck Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Oblique Crunches","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Oblique Crunches - On The Floor","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Olympic Squat","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"On-Your-Back Quad Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"On Your Side Quad Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"One-Arm Dumbbell Row","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"One-Arm Flat Bench Dumbbell Flye","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"One-Arm High-Pulley Cable Side Bends","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"One-Arm Incline Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"One-Arm Kettlebell Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back","shoulders","traps"]}
+{"name":"One-Arm Kettlebell Clean and Jerk","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"One-Arm Kettlebell Floor Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["triceps"]}
+{"name":"One-Arm Kettlebell Jerk","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"One-Arm Kettlebell Military Press To The Side","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"One-Arm Kettlebell Para Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"One-Arm Kettlebell Push Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"One-Arm Kettlebell Row","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"One-Arm Kettlebell Snatch","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","glutes","hamstrings","lower back","traps","triceps"]}
+{"name":"One-Arm Kettlebell Split Jerk","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["glutes","hamstrings","quadriceps","triceps"]}
+{"name":"One-Arm Kettlebell Split Snatch","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["hamstrings","quadriceps"]}
+{"name":"One-Arm Kettlebell Swings","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back","shoulders"]}
+{"name":"One-Arm Long Bar Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"One-Arm Medicine Ball Slam","category":"strength","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["lats","shoulders"]}
+{"name":"One-Arm Open Palm Kettlebell Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["forearms","glutes","lower back","quadriceps","shoulders"]}
+{"name":"One-Arm Overhead Kettlebell Squats","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders"]}
+{"name":"One-Arm Side Deadlift","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings","lower back","traps"]}
+{"name":"One-Arm Side Laterals","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"One-Legged Cable Kickback","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"One Arm Against Wall","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"One Arm Chin-Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","forearms","lats"]}
+{"name":"One Arm Dumbbell Bench Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"One Arm Dumbbell Preacher Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"One Arm Floor Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"One Arm Lat Pulldown","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"One Arm Pronated Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"One Arm Supinated Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"One Half Locust","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","biceps","chest"]}
+{"name":"One Handed Hang","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":["biceps"]}
+{"name":"One Knee To Chest","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings","lower back"]}
+{"name":"One Leg Barbell Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Open Palm Kettlebell Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back","quadriceps","shoulders"]}
+{"name":"Otis-Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","shoulders","triceps"]}
+{"name":"Overhead Cable Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Overhead Lat","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":["triceps"]}
+{"name":"Overhead Slam","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Overhead Squat","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings","lower back","shoulders","triceps"]}
+{"name":"Overhead Stretch","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","forearms","lats","triceps"]}
+{"name":"Overhead Triceps","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["lats"]}
+{"name":"Pallof Press","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","shoulders","triceps"]}
+{"name":"Pallof Press With Rotation","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","shoulders","triceps"]}
+{"name":"Palms-Down Dumbbell Wrist Curl Over A Bench","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Palms-Down Wrist Curl Over A Bench","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Palms-Up Barbell Wrist Curl Over A Bench","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Palms-Up Dumbbell Wrist Curl Over A Bench","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Parallel Bar Dip","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Pelvic Tilt Into Bridge","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":[]}
+{"name":"Peroneals-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Peroneals Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Physioball Hip Bridge","category":"strength","equipment":"exercise ball","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Pin Presses","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","forearms","lats","middle back","shoulders"]}
+{"name":"Piriformis-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":[]}
+{"name":"Plank","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Plate Pinch","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Plate Twist","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Platform Hamstring Slides","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes"]}
+{"name":"Plie Dumbbell Squat","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings"]}
+{"name":"Plyo Kettlebell Pushups","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Plyo Push-up","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Posterior Tibialis Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Power Clean","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","forearms","glutes","lower back","middle back","quadriceps","shoulders","traps","triceps"]}
+{"name":"Power Clean from Blocks","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["quadriceps"]}
+{"name":"Power Jerk","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings","shoulders","triceps"]}
+{"name":"Power Partials","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Power Snatch","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back","quadriceps","shoulders","traps","triceps"]}
+{"name":"Power Snatch from Blocks","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","shoulders","traps","triceps"]}
+{"name":"Power Stairs","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors","calves","glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Preacher Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Preacher Hammer Dumbbell Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Press Sit-Up","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","shoulders","triceps"]}
+{"name":"Prone Manual Hamstring","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Prowler Sprint","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","chest","glutes","quadriceps","shoulders"]}
+{"name":"Pull Through","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings","lower back"]}
+{"name":"Pullups","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Push-Up Wide","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Push-Ups - Close Triceps Position","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Push-Ups With Feet Elevated","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Push-Ups With Feet On An Exercise Ball","category":"strength","equipment":"exercise ball","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Push Press","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["quadriceps","triceps"]}
+{"name":"Push Press - Behind the Neck","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"Push Up to Side Plank","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["abdominals","shoulders","triceps"]}
+{"name":"Pushups","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Pushups (Close and Wide Hand Positions)","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Pyramid","category":"stretching","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["lower back"],"secondaryMuscles":["shoulders"]}
+{"name":"Quad Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Quadriceps-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Quick Leap","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Rack Delivery","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms","traps"]}
+{"name":"Rack Pull with Bands","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","quadriceps","traps"]}
+{"name":"Rack Pulls","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["forearms","glutes","hamstrings","traps"]}
+{"name":"Rear Leg Raises","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Recumbent Bike","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Return Push from Stance","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","triceps"]}
+{"name":"Reverse Band Bench Press","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","forearms","lats","middle back","shoulders"]}
+{"name":"Reverse Band Box Squat","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","forearms","glutes","hamstrings","lower back"]}
+{"name":"Reverse Band Deadlift","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings","quadriceps"]}
+{"name":"Reverse Band Power Squat","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Reverse Band Sumo Deadlift","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","calves","forearms","glutes","lower back","quadriceps","traps"]}
+{"name":"Reverse Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Reverse Barbell Preacher Curls","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Reverse Cable Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Reverse Crunch","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Reverse Flyes","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Reverse Flyes With External Rotation","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Reverse Grip Bent-Over Rows","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"Reverse Grip Triceps Pushdown","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Reverse Hyperextension","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes"]}
+{"name":"Reverse Machine Flyes","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Reverse Plate Curls","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Reverse Triceps Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Rhomboids-SMR","category":"stretching","equipment":"foam roll","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["traps"]}
+{"name":"Rickshaw Carry","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["forearms"],"secondaryMuscles":["abdominals","calves","glutes","hamstrings","lower back","quadriceps","traps"]}
+{"name":"Rickshaw Deadlift","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["forearms","glutes","hamstrings","lower back","traps"]}
+{"name":"Ring Dips","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Rocket Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Rocking Standing Calf Raise","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Rocky Pull-Ups/Pulldowns","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Romanian Deadlift","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back"]}
+{"name":"Romanian Deadlift from Deficit","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["forearms","glutes","lower back","traps"]}
+{"name":"Rope Climb","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","forearms","middle back","shoulders"]}
+{"name":"Rope Crunch","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Rope Jumping","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Rope Straight-Arm Pulldown","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Round The World Shoulder Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","chest"]}
+{"name":"Rowing, On Water","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["shoulders","biceps","abdominals"]}
+{"name":"Rowing, Stationary","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["biceps","calves","glutes","hamstrings","lower back","middle back"]}
+{"name":"Rucking","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","shoulders","traps"]}
+{"name":"Runner's Stretch","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Running, Outdoor","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves","glutes"]}
+{"name":"Running, Treadmill","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Russian Twist","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["lower back"]}
+{"name":"Sandbag Load","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","biceps","calves","forearms","glutes","hamstrings","lower back","middle back","shoulders","traps"]}
+{"name":"Scapular Pull-Up","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":["lats","middle back"]}
+{"name":"Scissor Kick","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Scissors Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Seated Band Hamstring Curl","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Seated Barbell Military Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Seated Barbell Twist","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Seated Bent-Over One-Arm Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Seated Bent-Over Rear Delt Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Seated Bent-Over Two-Arm Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Seated Biceps","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Seated Cable Rows","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"Seated Cable Shoulder Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Seated Calf Raise","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Seated Calf Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":["hamstrings","lower back"]}
+{"name":"Seated Close-Grip Concentration Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Seated Dumbbell Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Seated Dumbbell Inner Biceps Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Seated Dumbbell Palms-Down Wrist Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated Dumbbell Palms-Up Wrist Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Seated Flat Bench Leg Pull-In","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Seated Floor Hamstring Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Seated Front Deltoid","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["chest"]}
+{"name":"Seated Glute","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["adductors"]}
+{"name":"Seated Good Mornings","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes"]}
+{"name":"Seated Hamstring","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Seated Hamstring and Calf Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Seated Head Harness Neck Resistance","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Seated Leg Curl","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Seated Leg Tucks","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Seated One-Arm Dumbbell Palms-Down Wrist Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated One-Arm Dumbbell Palms-Up Wrist Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated One-arm Cable Pulley Rows","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","traps"]}
+{"name":"Seated Overhead Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Seated Palm-Up Barbell Wrist Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated Palms-Down Barbell Wrist Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Seated Side Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Seated Triceps Press","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Seated Two-Arm Palms-Up Low-Pulley Wrist Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"See-Saw Press (Alternating Side Press)","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["abdominals","triceps"]}
+{"name":"Shadow Boxing","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps","abdominals","calves"]}
+{"name":"Shotgun Row","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Shoulder Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Shoulder Press - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Shoulder Raise","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["lats"]}
+{"name":"Shoulder Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Shuttle Runs","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves"]}
+{"name":"Side-Lying Floor Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Side Bridge","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":["shoulders"]}
+{"name":"Side Hop-Sprint","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Side Jackknife","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Side Lateral Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Side Laterals to Front Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Side Leg Raises","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":[]}
+{"name":"Side Lying Groin Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":["hamstrings"]}
+{"name":"Side Neck Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["neck"],"secondaryMuscles":[]}
+{"name":"Side Standing Long Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Side To Side Chins","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","forearms","middle back","shoulders"]}
+{"name":"Side Wrist Pull","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms","lats"]}
+{"name":"Side to Side Box Shuffle","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Single-Arm Cable Crossover","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["chest"],"secondaryMuscles":[]}
+{"name":"Single-Arm Linear Jammer","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","triceps"]}
+{"name":"Single-Arm Push-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Single-Cone Sprint Drill","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Single-Leg High Box Squat","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Single-Leg Hop Progression","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Single-Leg Lateral Hop","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Single-Leg Leg Extension","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Single-Leg Stride Jump","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Single Dumbbell Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms","traps"]}
+{"name":"Single Leg Butt Kick","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Single Leg Glute Bridge","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings"]}
+{"name":"Single Leg Push-off","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings"]}
+{"name":"Sit-Up","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Sit Squats","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","glutes","hamstrings"]}
+{"name":"Skating","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Sled Drag - Harness","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Sled Overhead Backward Walk","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","middle back","quadriceps"]}
+{"name":"Sled Overhead Triceps Extension","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Sled Push","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","chest","glutes","hamstrings","triceps"]}
+{"name":"Sled Reverse Flye","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Sled Row","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Sledgehammer Swings","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["calves","forearms","lats","middle back","shoulders"]}
+{"name":"Smith Incline Shoulder Raise","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["chest"]}
+{"name":"Smith Machine Behind the Back Shrug","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["traps"],"secondaryMuscles":["shoulders"]}
+{"name":"Smith Machine Bench Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Smith Machine Bent Over Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats","shoulders"]}
+{"name":"Smith Machine Calf Raise","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Smith Machine Close-Grip Bench Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Smith Machine Decline Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Smith Machine Hang Power Clean","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back","quadriceps","shoulders","traps"]}
+{"name":"Smith Machine Hip Raise","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Smith Machine Incline Bench Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Smith Machine Leg Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Smith Machine One-Arm Upright Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["biceps","traps"]}
+{"name":"Smith Machine Overhead Shoulder Press","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Smith Machine Pistol Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Smith Machine Reverse Calf Raises","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Smith Machine Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Smith Machine Stiff-Legged Deadlift","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Smith Machine Upright Row","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Smith Single-Leg Split Squat","category":"strength","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Snatch","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["biceps","glutes","hamstrings","lower back","shoulders","traps","triceps"]}
+{"name":"Snatch Balance","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders","triceps"]}
+{"name":"Snatch Deadlift","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["forearms","glutes","lower back","quadriceps","traps"]}
+{"name":"Snatch Pull","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","lower back","quadriceps","traps"]}
+{"name":"Snatch Shrug","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["forearms","shoulders"]}
+{"name":"Snatch from Blocks","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","shoulders","traps","triceps"]}
+{"name":"Speed Band Overhead Triceps","category":"strength","equipment":"bands","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Speed Box Squat","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Speed Squats","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Spell Caster","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["glutes","shoulders"]}
+{"name":"Spider Crawl","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","shoulders","triceps"]}
+{"name":"Spider Curl","category":"strength","equipment":"e-z curl bar","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Spinal Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["lats","lower back","neck","traps"]}
+{"name":"Split Clean","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","shoulders","traps"]}
+{"name":"Split Jerk","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings","shoulders","triceps"]}
+{"name":"Split Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Split Snatch","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","forearms","glutes","hamstrings","lower back","quadriceps","shoulders","traps","triceps"]}
+{"name":"Split Squat with Dumbbells","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Alternating Split Squat Jumps","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","quadriceps"]}
+{"name":"Sprints","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["hamstrings","calves"]}
+{"name":"Squat Jerk","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders","triceps"]}
+{"name":"Squat with Bands","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Squat with Chains","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Squat with Plate Movers","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Squats - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Stairmaster","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Standing Alternating Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Barbell Calf Raise","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Standing Barbell Press Behind Neck","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Bent-Over One-Arm Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["shoulders"]}
+{"name":"Standing Bent-Over Two-Arm Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Standing Biceps Cable Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Standing Biceps Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Standing Bradford Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Cable Chest Press","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Standing Cable Lift","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["shoulders"]}
+{"name":"Standing Cable Wood Chop","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["shoulders"]}
+{"name":"Standing Calf Raises","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Standing Concentration Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Standing Dumbbell Calf Raise","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Standing Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Dumbbell Reverse Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Standing Dumbbell Straight-Arm Front Delt Raise Above Head","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Standing Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Standing Dumbbell Upright Row","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["biceps","shoulders"]}
+{"name":"Standing Elevated Quad Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Standing Front Barbell Raise Over Head","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":[]}
+{"name":"Standing Gastrocnemius Calf Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":["hamstrings"]}
+{"name":"Standing Hamstring and Calf Stretch","category":"stretching","equipment":"other","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Standing Hip Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abductors"],"secondaryMuscles":["adductors"]}
+{"name":"Standing Hip Flexors","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["quadriceps"],"secondaryMuscles":[]}
+{"name":"Standing Inner-Biceps Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Standing Lateral Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Standing Leg Curl","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["hamstrings"],"secondaryMuscles":[]}
+{"name":"Standing Long Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Standing Low-Pulley Deltoid Raise","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["forearms"]}
+{"name":"Standing Low-Pulley One-Arm Triceps Extension","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Standing Military Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Olympic Plate Hand Squeeze","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":["biceps"]}
+{"name":"Standing One-Arm Cable Curl","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Standing One-Arm Dumbbell Curl Over Incline Bench","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Standing One-Arm Dumbbell Triceps Extension","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Standing Overhead Barbell Triceps Extension","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["shoulders"]}
+{"name":"Standing Palm-In One-Arm Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Palms-In Dumbbell Press","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Standing Palms-Up Barbell Behind The Back Wrist Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Standing Pelvic Tilt","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["lower back"],"secondaryMuscles":["glutes"]}
+{"name":"Standing Rope Crunch","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Standing Soleus And Achilles Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["calves"],"secondaryMuscles":[]}
+{"name":"Standing Toe Touches","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves"]}
+{"name":"Standing Towel Triceps Extension","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Standing Two-Arm Overhead Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","lats"]}
+{"name":"Star Jump","category":"plyometrics","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","shoulders"]}
+{"name":"Step-up with Knee Raise","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["glutes"],"secondaryMuscles":["hamstrings","quadriceps"]}
+{"name":"Step Mill","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Stiff-Legged Barbell Deadlift","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Stiff-Legged Dumbbell Deadlift","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","lower back"]}
+{"name":"Stiff Leg Barbell Good Morning","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Stomach Vacuum","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Straight-Arm Dumbbell Pullover","category":"strength","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["lats","shoulders","triceps"]}
+{"name":"Straight-Arm Pulldown","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["lats"],"secondaryMuscles":[]}
+{"name":"Straight Bar Bench Mid Rows","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Straight Raises on Incline Bench","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Stride Jump Crossover","category":"plyometrics","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","hamstrings"]}
+{"name":"Sumo Deadlift","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors","forearms","glutes","lower back","middle back","quadriceps","traps"]}
+{"name":"Sumo Deadlift with Bands","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors","forearms","glutes","lower back","middle back","quadriceps","traps"]}
+{"name":"Sumo Deadlift with Chains","category":"powerlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["abductors","adductors","forearms","glutes","lower back","middle back","quadriceps","traps"]}
+{"name":"Superman","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Supine Chest Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Supine One-Arm Overhead Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","lats","shoulders"]}
+{"name":"Supine Two-Arm Overhead Throw","category":"plyometrics","equipment":"medicine ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","lats","shoulders"]}
+{"name":"Suspended Fallout","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":["chest","lower back","shoulders"]}
+{"name":"Suspended Push-Up","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Suspended Reverse Crunch","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Suspended Row","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Suspended Split Squat","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abductors","adductors","calves","glutes","hamstrings"]}
+{"name":"Svend Press","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["forearms","shoulders","triceps"]}
+{"name":"Swimming, Backstroke","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["shoulders","triceps","calves"]}
+{"name":"Swimming, Breaststroke","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","quadriceps","calves"]}
+{"name":"Swimming, Butterfly","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["chest","shoulders","abdominals"]}
+{"name":"Swimming, Freestyle","category":"cardio","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["shoulders","triceps","calves"]}
+{"name":"T-Bar Row with Handle","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Tate Press","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"The Straddle","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors","calves"]}
+{"name":"Thigh Abductor","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["abductors"],"secondaryMuscles":["glutes"]}
+{"name":"Thigh Adductor","category":"strength","equipment":"machine","mechanic":"isolation","primaryMuscles":["adductors"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Tire Flip","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","chest","forearms","glutes","hamstrings","lower back","shoulders","traps","triceps"]}
+{"name":"Toe Touchers","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Torso Rotation","category":"stretching","equipment":"exercise ball","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Trail Running/Walking","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Trap Bar Deadlift","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["glutes","hamstrings"]}
+{"name":"Tricep Dumbbell Kickback","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Tricep Side Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["shoulders"]}
+{"name":"Triceps Overhead Extension with Rope","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Triceps Pushdown","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Triceps Pushdown - Rope Attachment","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Triceps Pushdown - V-Bar Attachment","category":"strength","equipment":"cable","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":[]}
+{"name":"Triceps Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["triceps"],"secondaryMuscles":["lats"]}
+{"name":"Tuck Crunch","category":"strength","equipment":"body only","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Two-Arm Dumbbell Preacher Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Two-Arm Kettlebell Clean","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","glutes","hamstrings","lower back","traps"]}
+{"name":"Two-Arm Kettlebell Jerk","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["calves","quadriceps","triceps"]}
+{"name":"Two-Arm Kettlebell Military Press","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["triceps"]}
+{"name":"Two-Arm Kettlebell Row","category":"strength","equipment":"kettlebells","mechanic":"compound","primaryMuscles":["middle back"],"secondaryMuscles":["biceps","lats"]}
+{"name":"Underhand Cable Pulldowns","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Upper Back-Leg Grab","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["lower back","middle back"]}
+{"name":"Upper Back Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["middle back"],"secondaryMuscles":["middle back"]}
+{"name":"Upright Barbell Row","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["shoulders"],"secondaryMuscles":["traps"]}
+{"name":"Upright Cable Row","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["shoulders"]}
+{"name":"Upright Row - With Bands","category":"strength","equipment":"bands","mechanic":"compound","primaryMuscles":["traps"],"secondaryMuscles":["shoulders"]}
+{"name":"Upward Stretch","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["shoulders"],"secondaryMuscles":["chest","lats"]}
+{"name":"V-Bar Pulldown","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"V-Bar Pullup","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Vertical Swing","category":"plyometrics","equipment":"dumbbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["glutes","quadriceps","shoulders"]}
+{"name":"Walking, Outdoor","category":"cardio","equipment":"body only","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","hamstrings","glutes"]}
+{"name":"Walking, Treadmill","category":"cardio","equipment":"machine","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Weighted Ball Hyperextension","category":"strength","equipment":"exercise ball","mechanic":"compound","primaryMuscles":["lower back"],"secondaryMuscles":["glutes","hamstrings","middle back"]}
+{"name":"Weighted Ball Side Bend","category":"strength","equipment":"exercise ball","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Weighted Bench Dip","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["triceps"],"secondaryMuscles":["chest","shoulders"]}
+{"name":"Weighted Crunches","category":"strength","equipment":"medicine ball","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Weighted Jump Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Weighted Pull Ups","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back"]}
+{"name":"Weighted Sissy Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Weighted Sit-Ups - With Bands","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Weighted Squat","category":"strength","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Wide-Grip Barbell Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Wide-Grip Decline Barbell Bench Press","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Wide-Grip Decline Barbell Pullover","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["chest"],"secondaryMuscles":["shoulders","triceps"]}
+{"name":"Wide-Grip Lat Pulldown","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Wide-Grip Pulldown Behind The Neck","category":"strength","equipment":"cable","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Wide-Grip Rear Pull-Up","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["lats"],"secondaryMuscles":["biceps","middle back","shoulders"]}
+{"name":"Wide-Grip Standing Barbell Curl","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":[]}
+{"name":"Wide Stance Barbell Squat","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings","lower back"]}
+{"name":"Wide Stance Stiff Legs","category":"olympic weightlifting","equipment":"barbell","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["adductors","glutes","lower back"]}
+{"name":"Alternating Hanging Knee Raises","category":"strength","equipment":"body only","mechanic":"compound","primaryMuscles":["abdominals"],"secondaryMuscles":[]}
+{"name":"Windmills","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["abductors"],"secondaryMuscles":["glutes","hamstrings","lower back"]}
+{"name":"World's Greatest Stretch","category":"stretching","equipment":"body only","mechanic":"compound","primaryMuscles":["hamstrings"],"secondaryMuscles":["calves","glutes","quadriceps"]}
+{"name":"Wrist Circles","category":"stretching","equipment":"body only","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Wrist Roller","category":"strength","equipment":"other","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":["shoulders"]}
+{"name":"Wrist Rotations with Straight Bar","category":"strength","equipment":"barbell","mechanic":"isolation","primaryMuscles":["forearms"],"secondaryMuscles":[]}
+{"name":"Yoke Walk","category":"strongman","equipment":"other","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["abdominals","abductors","adductors","calves","glutes","hamstrings","lower back"]}
+{"name":"Zercher Squats","category":"strength","equipment":"barbell","mechanic":"compound","primaryMuscles":["quadriceps"],"secondaryMuscles":["calves","glutes","hamstrings"]}
+{"name":"Zottman Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
+{"name":"Zottman Preacher Curl","category":"strength","equipment":"dumbbell","mechanic":"isolation","primaryMuscles":["biceps"],"secondaryMuscles":["forearms"]}
