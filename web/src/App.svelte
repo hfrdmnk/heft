@@ -7,6 +7,7 @@
     import Note from './lib/Note.svelte';
     import RoutineSheet, { type View } from './lib/RoutineSheet.svelte';
     import Row from './lib/Row.svelte';
+    import Settings from './lib/Settings.svelte';
     import { save } from './lib/records';
     import { data, today, type Routine } from './lib/store.svelte';
 
@@ -27,6 +28,8 @@
 
     let viewport: { top: number; height: number } | undefined = $state();
     let sheet: View | undefined = $state();
+    /** Timer and Stats aren't designed yet, so their tabs open nothing. */
+    let tab: 'today' | 'settings' = $state('today');
     let scroller: HTMLElement;
 
     // iOS shrinks innerHeight with the keyboard too; the root's client height stays the layout viewport's.
@@ -56,6 +59,14 @@
     async function toEnd() {
         await tick();
         scroller.scrollTo({ top: scroller.scrollHeight, behavior: 'smooth' });
+    }
+
+    /** The note opens at its end, where you write, as it does on launch. */
+    async function openTab(name: string) {
+        if (name !== 'today' && name !== 'settings') return;
+        tab = name;
+        await tick();
+        if (name === 'today') scroller.scrollTop = scroller.scrollHeight;
     }
 
     function openRoutines() {
@@ -92,19 +103,30 @@
     style:height={viewport ? `${viewport.height}px` : undefined}
 >
     <header>
-        <h1>Today</h1>
-        <time datetime={today}>{date}</time>
+        {#if tab === 'today'}
+            <h1>Today</h1>
+            <time datetime={today}>{date}</time>
+        {:else}
+            <h1>Settings</h1>
+        {/if}
     </header>
-    <main bind:this={scroller} class={{ 'making-room': sheet === 'list' }}>
+    <main bind:this={scroller} class={{ 'making-room': sheet === 'list' }} hidden={tab !== 'today'}>
         <Note {editor} label="Today's exercises" decorate onroutines={openRoutines} />
     </main>
+    {#if tab === 'settings'}
+        <Settings />
+    {/if}
     {#if editor.focused}
         <Row {editor} />
     {:else}
         <nav>
-            {#each tabs as tab (tab.name)}
-                <button aria-label={tab.label} aria-current={tab.name === 'today' ? 'page' : undefined}>
-                    <Icon name={tab.name} size={25} />
+            {#each tabs as { name, label } (name)}
+                <button
+                    aria-label={label}
+                    aria-current={name === tab ? 'page' : undefined}
+                    onclick={() => openTab(name)}
+                >
+                    <Icon {name} size={25} />
                 </button>
             {/each}
         </nav>
@@ -157,6 +179,10 @@
         overscroll-behavior: contain;
         scrollbar-width: none;
         mask-image: linear-gradient(transparent, #000 28px);
+    }
+
+    main[hidden] {
+        display: none;
     }
 
     main > :global(.note) {
