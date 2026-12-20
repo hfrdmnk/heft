@@ -44,6 +44,11 @@ func Redirect(r *web.Request) *web.Response {
 	if errors.Is(err, atproto.ErrUnknownAccount) {
 		return web.Invalid("handle", "We couldn't find an atproto account for that handle.")
 	}
+	if errors.Is(err, atproto.ErrUnreachable) {
+		slog.WarnContext(r, "login start couldn't reach a server", "handle", form.Handle, "err", err)
+
+		return web.Abortf(http.StatusServiceUnavailable, "We couldn't reach the servers behind that account. Try again in a moment.")
+	}
 	if err != nil {
 		return web.Fail(err)
 	}

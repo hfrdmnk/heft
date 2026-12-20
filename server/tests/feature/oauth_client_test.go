@@ -94,7 +94,7 @@ func TestOAuthSessionsAreStoredEncrypted(t *testing.T) {
 	}
 }
 
-func confidentialClient(t *testing.T) (*laraveltest.Client, *atcrypto.PrivateKeyP256) {
+func confidentialClient(t *testing.T, with ...laraveltest.Option) (*laraveltest.Client, *atcrypto.PrivateKeyP256) {
 	t.Helper()
 
 	key, err := atcrypto.GeneratePrivateKeyP256()
@@ -102,9 +102,11 @@ func confidentialClient(t *testing.T) (*laraveltest.Client, *atcrypto.PrivateKey
 		t.Fatal(err)
 	}
 
-	return tests.New(t, laraveltest.Env(map[string]string{
+	env := laraveltest.Env(map[string]string{
 		"APP_NAME":                  "Heft",
 		"APP_URL":                   "https://heft.example",
 		"ATPROTO_OAUTH_PRIVATE_KEY": key.Multibase(),
-	})), key
+	})
+
+	return tests.New(t, append([]laraveltest.Option{env}, with...)...), key
 }

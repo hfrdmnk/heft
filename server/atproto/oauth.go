@@ -8,6 +8,7 @@ import (
 	"encoding/hex"
 	"errors"
 	"fmt"
+	"net"
 	"net/url"
 	"strings"
 
@@ -28,6 +29,10 @@ const SessionKey = "atproto_session_id"
 // ErrUnknownAccount reports a login identifier that doesn't lead to an atproto
 // account.
 var ErrUnknownAccount = errors.New("atproto: unknown account")
+
+// ErrUnreachable reports a server that a login needs, such as a DID's
+// directory or the account's authorization server, that didn't answer.
+var ErrUnreachable = errors.New("atproto: a server the login needs didn't answer")
 
 // OAuth is the application's atproto OAuth client.
 type OAuth struct {
@@ -153,6 +158,9 @@ func (o *OAuth) resolve(ctx context.Context, identifier string) (*oauth.AuthServ
 		}
 
 		metadata, err := o.Resolver.ResolveAuthServerMetadata(ctx, authServer)
+		if isUnreachable(err) {
+			return nil, "", fmt.Errorf("%w: %w", ErrUnreachable, err)
+		}
 		if err != nil {
 			return nil, "", fmt.Errorf("%w: %w", ErrUnknownAccount, err)
 		}
@@ -166,6 +174,9 @@ func (o *OAuth) resolve(ctx context.Context, identifier string) (*oauth.AuthServ
 	}
 
 	account, err := o.Dir.Lookup(ctx, id)
+	if errors.Is(err, identity.ErrDIDResolutionFailed) {
+		return nil, "", fmt.Errorf("%w: %w", ErrUnreachable, err)
+	}
 	if isUnknownAccount(err) {
 		return nil, "", fmt.Errorf("%w: %w", ErrUnknownAccount, err)
 	}
@@ -179,11 +190,17 @@ func (o *OAuth) resolve(ctx context.Context, identifier string) (*oauth.AuthServ
 	}
 
 	authServer, err := o.Resolver.ResolveAuthServerURL(ctx, pds)
+	if isUnreachable(err) {
+		return nil, "", fmt.Errorf("%w: %w", ErrUnreachable, err)
+	}
 	if err != nil {
 		return nil, "", fmt.Errorf("resolving auth server of %s: %w", pds, err)
 	}
 
 	metadata, err := o.Resolver.ResolveAuthServerMetadata(ctx, authServer)
+	if isUnreachable(err) {
+		return nil, "", fmt.Errorf("%w: %w", ErrUnreachable, err)
+	}
 	if err != nil {
 		return nil, "", fmt.Errorf("fetching auth server metadata: %w", err)
 	}
@@ -200,7 +217,6 @@ func isUnknownAccount(err error) bool {
 		identity.ErrHandleReservedTLD,
 		identity.ErrInvalidHandle,
 		identity.ErrDIDNotFound,
-		identity.ErrDIDResolutionFailed,
 	} {
 		if errors.Is(err, target) {
 			return true
@@ -208,6 +224,17 @@ func isUnknownAccount(err error) bool {
 	}
 
 	return false
+}
+
+// isUnreachable reports a request that got no answer, such as a refused
+// connection or a timeout. A host name that doesn't exist got its answer.
+func isUnreachable(err error) bool {
+	if dnsErr, ok := errors.AsType[*net.DNSError](err); ok && dnsErr.IsNotFound {
+		return false
+	}
+	_, ok := errors.AsType[*url.Error](err)
+
+	return ok
 }
 
 func isLoopback(u *url.URL) bool {
