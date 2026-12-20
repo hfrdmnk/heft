@@ -20,6 +20,12 @@ function perSet(text: string): string[] | undefined {
     return Array(sets.value).fill(text.slice(0, sets.start) + text.slice(tokens[index + 1].start));
 }
 
+/** Trailing spaces go once a line is left, except after a bare name, where they wait for the numbers. */
+function tidy(line: Line): Line {
+    const text = line.text.trimEnd();
+    return text === line.text || !parseLine(text).tokens.length ? line : { ...line, text };
+}
+
 /** Keeps each line's planned state with its text while the textarea is edited as one string. */
 function carry(before: Line[], texts: string[]): Line[] {
     let head = 0;
@@ -119,8 +125,16 @@ export class Editor {
         const { value, selectionStart, selectionEnd } = event.currentTarget;
         const { inputType = '', data = '' } = event instanceof InputEvent ? event : {};
         const before = this.current.index;
-        this.source.set(carry(this.lines, value.split('\n')));
-        this.caret = selectionStart;
+        const lines = carry(this.lines, value.split('\n'));
+        let caret = selectionStart;
+        if (inputType === 'insertLineBreak') {
+            const left = value.slice(0, selectionStart).split('\n').length - 2;
+            const tidied = tidy(lines[left]);
+            caret -= lines[left].text.length - tidied.text.length;
+            lines[left] = tidied;
+        }
+        this.source.set(lines);
+        this.caret = caret;
         this.collapsed = selectionStart === selectionEnd;
         this.picked = undefined;
         const { index, start, line } = this.current;
@@ -128,9 +142,8 @@ export class Editor {
         const letter = inputType.startsWith('insert') && /\p{L}/u.test(data ?? '');
         const digit = /\d/.test(data ?? '');
         this.typingName =
-            index === before &&
-            this.#inName(line.text, selectionStart - start) &&
-            (letter || (this.typingName && !digit));
+            index === before && this.#inName(line.text, caret - start) && (letter || (this.typingName && !digit));
+        if (caret !== selectionStart) this.#select(caret);
     }
 
     /**
@@ -143,7 +156,7 @@ export class Editor {
         const sets = perSet(line.text);
         if (!line.planned && !sets) return;
         event.preventDefault();
-        const logged = (sets ?? [line.text]).map((text, i): Line => (i ? { text } : { key: line.key, text }));
+        const logged = (sets ?? [line.text]).map((text, i): Line => tidy(i ? { text } : { key: line.key, text }));
         const lines = [...this.lines.slice(0, index), ...logged, ...this.lines.slice(index + 1)];
         const next = index + logged.length;
         if (!line.planned || next === lines.length) lines.splice(next, 0, { text: '' });
@@ -176,7 +189,9 @@ export class Editor {
         this.typingName = false;
         this.picked = undefined;
         this.typed = undefined;
-        if (this.lines.at(-1)?.text) this.source.set([...this.lines, { text: '' }]);
+        const lines = this.lines.map(tidy);
+        if (lines.at(-1)?.text) lines.push({ text: '' });
+        if (lines.some((line, i) => line !== this.lines[i])) this.source.set(lines);
     }
 
     applyName(name: string) {
