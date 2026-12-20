@@ -1,0 +1,17 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{.Status}} {{.Title}}</title>
+    <style>
+        body { margin: 0; min-height: 100dvh; display: flex; align-items: center; justify-content: center; gap: 1rem; padding: 1.5rem; box-sizing: border-box; font: 1.1rem/1.6 ui-sans-serif, system-ui, -apple-system, sans-serif; background: #fafaf9; color: #78716c; }
+        strong { color: #1c1917; padding-right: 1rem; border-right: 1px solid #d6d3d1; }
+        @media (prefers-color-scheme: dark) { body { background: #0c0a09; color: #a8a29e; } strong { color: #fafaf9; border-color: #44403c; } }
+    </style>
+</head>
+<body>
+    <strong>{{.Status}}</strong>
+    <span>Heft couldn't reach a server it needs. Try again in a moment.</span>
+</body>
+</html>

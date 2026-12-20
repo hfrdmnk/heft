@@ -2,7 +2,9 @@ package feature_test
 
 import (
 	"context"
+	"errors"
 	"net/http"
+	"net/http/httptest"
 	"net/url"
 	"slices"
 	"strings"
@@ -10,12 +12,14 @@ import (
 
 	"github.com/bluesky-social/indigo/atproto/atcrypto"
 	"github.com/bluesky-social/indigo/atproto/auth/oauth"
+	"github.com/bluesky-social/indigo/atproto/identity"
 	"github.com/bluesky-social/indigo/atproto/syntax"
 	"go.laravel.com/db"
 	"go.laravel.com/laraveltest"
 
 	"app/atproto"
 	"app/database/factories"
+	"app/services"
 	"app/tests"
 )
 
@@ -119,6 +123,53 @@ func TestHandlesThatCantResolveAreUnknownAccounts(t *testing.T) {
 			AssertInvalid("handle")
 	}
 }
+
+func TestDIDsThatDontExistAreUnknownAccounts(t *testing.T) {
+	client, _ := confidentialClient(t)
+	plc := httptest.NewServer(http.NotFoundHandler())
+	t.Cleanup(plc.Close)
+	services.From(client.Context()).ATProto.Dir = &identity.BaseDirectory{PLCURL: plc.URL}
+
+	client.GetJSON("/oauth/login?handle=did:plc:heftnobodyhere").
+		AssertUnprocessable().
+		AssertInvalid("handle")
+}
+
+func TestAnUnreachablePLCDirectoryAsksToTryAgain(t *testing.T) {
+	client, _ := confidentialClient(t, laraveltest.Env(map[string]string{"APP_DEBUG": "false"}))
+	plc := httptest.NewServer(http.NotFoundHandler())
+	plc.Close()
+	services.From(client.Context()).ATProto.Dir = &identity.BaseDirectory{PLCURL: plc.URL}
+
+	client.GetJSON("/oauth/login?handle=did:plc:heftfeaturetest").
+		AssertServiceUnavailable().
+		AssertJSON(map[string]any{"message": "We couldn't reach the servers behind that account. Try again in a moment."})
+	client.Get("/oauth/login?handle=did:plc:heftfeaturetest").
+		AssertServiceUnavailable().
+		AssertSeeText("Try again in a moment")
+}
+
+func TestAnUnreachableAuthorizationServerAsksToTryAgain(t *testing.T) {
+	client, _ := confidentialClient(t)
+	app := services.From(client.Context()).ATProto
+	directory := identity.NewMockDirectory()
+	directory.Insert(identity.Identity{
+		DID:      did,
+		Handle:   "lifter.example",
+		Services: map[string]identity.ServiceEndpoint{"atproto_pds": {Type: "AtprotoPersonalDataServer", URL: "https://pds.heft.example"}},
+	})
+	app.Dir = directory
+	app.Resolver.Client = &http.Client{Transport: roundTripFunc(func(*http.Request) (*http.Response, error) {
+		return nil, errors.New("connection refused")
+	})}
+
+	client.GetJSON("/oauth/login?handle=lifter.example").AssertServiceUnavailable()
+	client.GetJSON("/oauth/login?handle=https://pds.heft.example").AssertServiceUnavailable()
+}
+
+type roundTripFunc func(*http.Request) (*http.Response, error)
+
+func (f roundTripFunc) RoundTrip(r *http.Request) (*http.Response, error) { return f(r) }
 
 func TestGuestsCantLogOut(t *testing.T) {
 	client := tests.New(t)
