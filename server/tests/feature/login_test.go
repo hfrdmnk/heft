@@ -110,6 +110,16 @@ func TestAccountsOnServersWithoutPrivateSpacesCantLogIn(t *testing.T) {
 	client.GetJSON("/api/user").AssertUnauthorized()
 }
 
+func TestHandlesThatCantResolveAreUnknownAccounts(t *testing.T) {
+	client, _ := confidentialClient(t)
+
+	for _, handle := range []string{"handle.invalid", "someone.invalid", "@lifter.local"} {
+		client.GetJSON("/oauth/login?" + url.Values{"handle": {handle}}.Encode()).
+			AssertUnprocessable().
+			AssertInvalid("handle")
+	}
+}
+
 func TestGuestsCantLogOut(t *testing.T) {
 	client := tests.New(t)
 

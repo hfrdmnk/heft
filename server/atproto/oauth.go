@@ -196,8 +196,11 @@ func isUnknownAccount(err error) bool {
 		identity.ErrHandleNotFound,
 		identity.ErrHandleResolutionFailed,
 		identity.ErrHandleMismatch,
+		identity.ErrHandleNotDeclared,
+		identity.ErrHandleReservedTLD,
 		identity.ErrInvalidHandle,
 		identity.ErrDIDNotFound,
+		identity.ErrDIDResolutionFailed,
 	} {
 		if errors.Is(err, target) {
 			return true

@@ -1,10 +1,13 @@
 package atproto
 
 import (
+	"bytes"
 	"cmp"
 	"context"
+	"encoding/json"
 	"errors"
 	"fmt"
+	"io"
 	"net/http"
 	"slices"
 	"strconv"
@@ -247,13 +250,13 @@ func PushLog(ctx context.Context, pds *atclient.APIClient, changes Changes) (Cha
 
 	// A PDS takes at most 200 writes at once...
 	for batch := range slices.Chunk(writes, 200) {
-		err := pds.Post(ctx, "com.atproto.space.applyWrites", map[string]any{
+		err := post(ctx, pds, "com.atproto.space.applyWrites", map[string]any{
 			"space":  logSpace(pds),
 			"repo":   pds.AccountDID.String(),
 			"writes": batch,
 		}, nil)
 		if err != nil {
-			return Changes{}, pdsError(err, "writing to the workout log")
+			return Changes{}, fmt.Errorf("writing to the workout log: %w", err)
 		}
 	}
 
@@ -438,8 +441,8 @@ func listRecords[T any](ctx context.Context, pds *atclient.APIClient, collection
 				Value T      `json:"value"`
 			} `json:"records"`
 		}
-		if err := pds.Get(ctx, "com.atproto.space.listRecords", params, &page); err != nil {
-			return nil, pdsError(err, "listing "+collection)
+		if err := get(ctx, pds, "com.atproto.space.listRecords", params, &page); err != nil {
+			return nil, fmt.Errorf("listing %s: %w", collection, err)
 		}
 		for _, record := range page.Records {
 			records[record.Rkey] = record.Value
@@ -463,7 +466,7 @@ func getRecords[T any](ctx context.Context, pds *atclient.APIClient, collection 
 			var record struct {
 				Value T `json:"value"`
 			}
-			err := pds.Get(ctx, "com.atproto.space.getRecord", map[string]any{
+			err := get(ctx, pds, "com.atproto.space.getRecord", map[string]any{
 				"space":      logSpace(pds),
 				"repo":       pds.AccountDID.String(),
 				"collection": collection,
@@ -473,7 +476,7 @@ func getRecords[T any](ctx context.Context, pds *atclient.APIClient, collection 
 				return nil
 			}
 			if err != nil {
-				return pdsError(err, "reading "+collection+" "+key)
+				return fmt.Errorf("reading %s %s: %w", collection, key, err)
 			}
 			values[i] = &record.Value
 
@@ -504,14 +507,76 @@ func isAPIError(err error, name string) bool {
 	return ok && apiErr.Name == name
 }
 
-// pdsError describes err from the PDS. A rate limit stays a 429, so the web
-// app knows to push again later rather than treat it as a failure.
-func pdsError(err error, doing string) error {
-	if apiErr, ok := errors.AsType[*atclient.APIError](err); ok && apiErr.StatusCode == http.StatusTooManyRequests {
-		return &web.Error{Status: http.StatusTooManyRequests, Message: "Your server is limiting how fast Heft can sync. Try again later.", Err: err}
+// get and post call the PDS as APIClient.Get and Post do, except that a rate
+// limit answers with when to try again, which atclient.APIError leaves out.
+func get(ctx context.Context, pds *atclient.APIClient, endpoint syntax.NSID, params map[string]any, out any) error {
+	query, err := atclient.ParseParams(params)
+	if err != nil {
+		return err
+	}
+	req := atclient.NewAPIRequest(http.MethodGet, endpoint, nil)
+	req.QueryParams = query
+
+	return send(ctx, pds, req, out)
+}
+
+func post(ctx context.Context, pds *atclient.APIClient, endpoint syntax.NSID, body any, out any) error {
+	data, err := json.Marshal(body)
+	if err != nil {
+		return err
+	}
+	req := atclient.NewAPIRequest(http.MethodPost, endpoint, bytes.NewReader(data))
+	req.Headers.Set("Content-Type", "application/json")
+
+	return send(ctx, pds, req, out)
+}
+
+func send(ctx context.Context, pds *atclient.APIClient, req *atclient.APIRequest, out any) error {
+	req.Headers.Set("Accept", "application/json")
+	resp, err := pds.Do(ctx, req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+
+	if resp.StatusCode < 200 || resp.StatusCode >= 300 {
+		apiErr := &atclient.APIError{StatusCode: resp.StatusCode}
+		var body atclient.ErrorBody
+		if json.NewDecoder(resp.Body).Decode(&body) == nil {
+			apiErr.Name, apiErr.Message = body.Name, body.Message
+		}
+		if resp.StatusCode == http.StatusTooManyRequests {
+			return rateLimited(ctx, resp.Header, apiErr)
+		}
+		return apiErr
+	}
+	if out == nil {
+		_, err := io.Copy(io.Discard, resp.Body)
+		return err
 	}
 
-	return fmt.Errorf("%s: %w", doing, err)
+	return json.NewDecoder(resp.Body).Decode(out)
+}
+
+// rateLimited stays a 429 for the web app, with the PDS's own time to try
+// again: Retry-After, or else RateLimit-Reset, which atproto servers send as
+// a Unix time.
+func rateLimited(ctx context.Context, header http.Header, cause error) error {
+	refusal := &web.Error{
+		Status:  http.StatusTooManyRequests,
+		Message: "Your server is limiting how fast Heft can sync. Try again later.",
+		Err:     cause,
+	}
+
+	retryAfter := header.Get("Retry-After")
+	if reset, err := strconv.ParseInt(header.Get("RateLimit-Reset"), 10, 64); retryAfter == "" && err == nil {
+		retryAfter = strconv.FormatInt(max(0, reset-date.Now(ctx).Unix()), 10)
+	}
+	if retryAfter != "" {
+		refusal.Header = http.Header{"Retry-After": {retryAfter}}
+	}
+
+	return refusal
 }
 
 // isRefusal reports an answer that trying again won't change: a client error
