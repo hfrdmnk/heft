@@ -2,6 +2,8 @@ package feature_test
 
 import (
 	"fmt"
+	"net/http"
+	"strconv"
 	"testing"
 	"time"
 
@@ -285,15 +287,28 @@ func TestASmallPushReadsOnlyTheRecordsItTouches(t *testing.T) {
 	}
 }
 
-func TestARateLimitedPushTellsTheWebAppToRetryLater(t *testing.T) {
+func TestARateLimitedPushTellsTheWebAppWhenToRetry(t *testing.T) {
 	client := tests.New(t)
 	pds := newFakePDS(t, did)
 	user, _ := pds.login(client)
-	pds.rateLimited = true
-
-	user.PatchJSON("/api/log", map[string]any{"lines": []any{
+	client.TravelTo(time.Date(2026, 12, 19, 12, 0, 0, 0, time.UTC))
+	client.Freeze()
+	push := map[string]any{"lines": []any{
 		map[string]any{"key": "3mabc2222222a", "date": "2026-12-19", "position": 0, "text": "Curl 3x12", "status": "done", "updatedAt": "2026-12-19T12:00:00Z"},
-	}}).AssertTooManyRequests().AssertJSON(map[string]any{"message": "Your server is limiting how fast Heft can sync. Try again later."})
+	}}
+	reset := strconv.FormatInt(client.Now().Add(5*time.Minute).Unix(), 10)
+
+	pds.rateLimit = http.Header{"Retry-After": {"120"}, "Ratelimit-Reset": {reset}}
+	user.PatchJSON("/api/log", push).
+		AssertTooManyRequests().
+		AssertHeader("Retry-After", "120").
+		AssertJSON(map[string]any{"message": "Your server is limiting how fast Heft can sync. Try again later."})
+
+	pds.rateLimit = http.Header{"Ratelimit-Reset": {reset}}
+	user.PatchJSON("/api/log", push).AssertTooManyRequests().AssertHeader("Retry-After", "300")
+
+	pds.rateLimit = http.Header{}
+	user.PatchJSON("/api/log", push).AssertTooManyRequests().AssertHeaderMissing("Retry-After")
 }
 
 func TestPruningForgetsDeletesAfterHalfAYear(t *testing.T) {

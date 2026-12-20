@@ -3,6 +3,7 @@ package feature_test
 import (
 	"encoding/json"
 	"fmt"
+	"maps"
 	"net/http"
 	"net/http/httptest"
 	"slices"
@@ -39,8 +40,9 @@ type fakePDS struct {
 	calls map[string]int
 	// noSpaces makes the fake answer like a PDS without private spaces.
 	noSpaces bool
-	// rateLimited makes the fake refuse writes like a PDS whose write limit is used up.
-	rateLimited bool
+	// rateLimit, when set, makes the fake refuse writes like a PDS whose write
+	// limit is used up, answering with these headers.
+	rateLimit http.Header
 }
 
 func newFakePDS(t *testing.T, did string) *fakePDS {
@@ -273,7 +275,8 @@ func (p *fakePDS) getRecord(w http.ResponseWriter, r *http.Request) {
 }
 
 func (p *fakePDS) applyWrites(w http.ResponseWriter, r *http.Request) {
-	if p.rateLimited {
+	if p.rateLimit != nil {
+		maps.Copy(w.Header(), p.rateLimit)
 		xrpcErrorStatus(w, http.StatusTooManyRequests, "RateLimitExceeded", "Rate Limit Exceeded")
 		return
 	}
