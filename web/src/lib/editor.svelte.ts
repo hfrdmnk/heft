@@ -1,14 +1,9 @@
 import { tick } from 'svelte';
-import { matchingNames, suggest, withValue } from './exercises';
-import { parseLine, type Token } from './parse';
+import { parseLine, withValue } from './engine';
+import { matchingNames, suggestLine } from './exercises';
 import { history, type Line } from './store.svelte';
 
 type Source = { get: () => Line[]; set: (lines: Line[]) => void };
-
-/** Where the caret goes in a number being adjusted: after its digits, before its unit. */
-function afterDigits(token: Token) {
-    return token.unit === ':' || token.unit === '@' ? token.end : token.end - token.unit.length;
-}
 
 /** One line per set: "Push ups 3x10" and "Pull ups 8,8,7" each become three lines. */
 function perSet(text: string): string[] | undefined {
@@ -41,7 +36,8 @@ function carry(before: Line[], texts: string[]): Line[] {
         const match = old.findIndex((line) => line.text === text);
         if (match >= 0) return old.splice(match, 1)[0];
         const edited = old.length === texts.length - head - tail - index ? old.shift() : undefined;
-        return edited?.text ? { ...edited, text } : { text };
+        if (!edited) return { text };
+        return edited.text ? { ...edited, text } : { key: edited.key, text };
     });
     return [...before.slice(0, head), ...changed, ...before.slice(before.length - tail)];
 }
@@ -147,7 +143,7 @@ export class Editor {
         const sets = perSet(line.text);
         if (!line.planned && !sets) return;
         event.preventDefault();
-        const logged = (sets ?? [line.text]).map((text) => ({ text }));
+        const logged = (sets ?? [line.text]).map((text, i): Line => (i ? { text } : { key: line.key, text }));
         const lines = [...this.lines.slice(0, index), ...logged, ...this.lines.slice(index + 1)];
         const next = index + logged.length;
         if (!line.planned || next === lines.length) lines.splice(next, 0, { text: '' });
@@ -191,17 +187,16 @@ export class Editor {
             this.#select(start + name.length);
             return;
         }
-        const numbers = this.suggests ? suggest(name, history()) : undefined;
-        const text = numbers ? `${name} ${numbers}` : name;
-        this.#replace(index, numbers ? { text, planned: true, suggested: true } : { text });
-        this.#select(start + text.length);
+        const suggested = this.suggests ? suggestLine(name, this.lines.slice(0, index)) : { text: name };
+        this.#replace(index, { ...suggested, key: line.key });
+        this.#select(start + suggested.text.length);
     }
 
     pick(tokenIndex: number) {
         const { start, parsed } = this.current;
         const token = parsed.tokens[tokenIndex];
         this.picked = tokenIndex;
-        this.#select(start + afterDigits(token));
+        this.#select(start + token.number.end);
     }
 
     step(delta: number) {
@@ -212,6 +207,6 @@ export class Editor {
         if (value < 1) return;
         const text = withValue(line.text, token, value);
         this.#replace(index, { ...line, text });
-        this.#select(start + afterDigits(parseLine(text).tokens[this.picked]));
+        this.#select(start + parseLine(text).tokens[this.picked].number.end);
     }
 }

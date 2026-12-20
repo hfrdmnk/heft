@@ -29,6 +29,17 @@ jobs:
         with:
           bun-version-file: web/package.json
 
+      # bun run build compiles the engine to WebAssembly first.
+      - uses: actions/setup-go@v7
+        with:
+          go-version-file: engine/go.mod
+          cache: false
+
+      - uses: acifani/setup-tinygo@v3
+        with:
+          tinygo-version: 0.45.0
+          install-binaryen: false
+
       - run: bun install --frozen-lockfile
       - run: bun run check
       - run: bun run lint

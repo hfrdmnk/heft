@@ -13,7 +13,7 @@ Bun owns every JavaScript install; never npm. `bun fmt` runs from `web/`, with o
 
 ## Checks
 
-- `web/`: `bun run check`, `bun run lint`, `bun fmt --check .`, `bun run build`
+- `web/`: `bun run check`, `bun run lint`, `bun fmt --check .`, `bun run build`, which runs `engine/build-wasm.sh` first and so needs TinyGo
 - `server/` and `engine/`: `gofmt -l .`, `go vet ./...`, `go test ./...`
 - `engine/` also: `tinygo test ./...`, and `./build-wasm.sh`, which writes `dist/engine.wasm`
 - `engine/catalogue.go` is generated: edit `engine/cmd/catalogue/exercises.ndjson`, then run `go generate ./...` in `engine/`

@@ -11,6 +11,8 @@ export default defineConfig(({ command }) => ({
         emptyOutDir: true,
     },
     server: {
+        // The engine's WebAssembly is built into engine/dist, outside the app.
+        fs: { allow: ['.', '../engine/dist'] },
         proxy: { '/api': server, '/oauth': server, '/up': server },
     },
 }));

@@ -6,7 +6,8 @@
     import Icon from './Icon.svelte';
     import Note from './Note.svelte';
     import Row from './Row.svelte';
-    import { data, save, type Line, type Routine } from './store.svelte';
+    import { save } from './records';
+    import { data, type Line, type Routine } from './store.svelte';
 
     /** The list, a routine opened by its index, or the editor for a new or an existing routine. */
     export type View = 'list' | number | 'write';
@@ -61,7 +62,7 @@
         while (lines.length && !lines.at(-1)) lines.pop();
         const routine = { title: draft.title.trim(), lines };
         if (editing === undefined) data.routines.push(routine);
-        else data.routines[editing] = routine;
+        else data.routines[editing] = { ...data.routines[editing], ...routine };
         save();
         saved = editing === undefined;
         view = editing ?? 'list';

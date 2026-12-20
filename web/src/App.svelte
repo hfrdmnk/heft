@@ -1,13 +1,14 @@
 <script lang="ts">
     import { onMount, tick } from 'svelte';
     import { Editor } from './lib/editor.svelte';
-    import { suggest } from './lib/exercises';
+    import { parseLine } from './lib/engine';
+    import { suggestLine } from './lib/exercises';
     import Icon from './lib/Icon.svelte';
     import Note from './lib/Note.svelte';
-    import { parseLine } from './lib/parse';
     import RoutineSheet, { type View } from './lib/RoutineSheet.svelte';
     import Row from './lib/Row.svelte';
-    import { data, history, save, today, type Line, type Routine } from './lib/store.svelte';
+    import { save } from './lib/records';
+    import { data, today, type Routine } from './lib/store.svelte';
 
     if (data.days[today]?.at(-1)?.text !== '') data.days[today] = [...(data.days[today] ?? []), { text: '' }];
 
@@ -63,15 +64,14 @@
     }
 
     function addRoutine(routine: Routine) {
-        const past = history();
-        const added = routine.lines.map((text): Line => {
+        const lines = data.days[today].slice(0, -1);
+        for (const text of routine.lines) {
             const { name, tokens } = parseLine(text);
-            if (!text.trim()) return { text: '' };
-            if (tokens.length) return { text, planned: true };
-            const numbers = suggest(name, past);
-            return numbers ? { text: `${name} ${numbers}`, planned: true, suggested: true } : { text };
-        });
-        data.days[today] = [...data.days[today].slice(0, -1), ...added, { text: '' }];
+            if (!text.trim()) lines.push({ text: '' });
+            else if (tokens.length) lines.push({ text, planned: true });
+            else lines.push(suggestLine(name, lines));
+        }
+        data.days[today] = [...lines, { text: '' }];
         save();
         sheet = undefined;
         toEnd();

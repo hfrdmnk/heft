@@ -1,28 +1,24 @@
 <script lang="ts">
     import type { Editor } from './editor.svelte';
-    import { formatToken } from './exercises';
+    import { formatToken, type Kind, type Token } from './engine';
     import Icon from './Icon.svelte';
-    import type { Kind, Token } from './parse';
 
     let { editor }: { editor: Editor } = $props();
 
     const nouns: Record<string, string> = {
-        reps: 'rep',
         kg: 'kilo',
         lb: 'pound',
-        lbs: 'pound',
         s: 'second',
-        sec: 'second',
-        ':': 'second',
         min: 'minute',
         h: 'hour',
         km: 'kilometer',
         m: 'meter',
-        mi: 'mile',
     };
 
+    // A clock time such as 10:48 steps by seconds, and a weight written without a unit by one.
     function noun(token: Token) {
-        return nouns[token.kind === 'reps' ? 'reps' : token.unit.toLowerCase()];
+        if (token.kind === 'reps') return 'rep';
+        return nouns[token.unit] ?? (token.kind === 'duration' ? 'second' : 'unit');
     }
 
     function stepLabel(token: Token, more: boolean) {
