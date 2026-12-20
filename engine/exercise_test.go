@@ -15,7 +15,10 @@ func TestLookup(t *testing.T) {
 		{"Dumbbell bench press", "Dumbbell Bench Press"},
 		// A full catalogue name wins over another entry's short name.
 		{"Triceps pushdown", "Triceps Pushdown"},
-		{"Running", "Running, Treadmill"},
+		{"Running", "Running, Outdoor"},
+		// Aliases and short names of one exercise must agree, or its history splits.
+		{"Run", "Running, Outdoor"},
+		{"Swimming", "Swimming, Freestyle"},
 		{"Bankdrücken", ""},
 		{"", ""},
 	}

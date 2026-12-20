@@ -1,10 +1,9 @@
 // Command catalogue writes engine/catalogue.go from exercises.ndjson; run it with go generate in engine/.
 //
-// exercises.ndjson started as free-exercise-db (public domain) at commit
-// 5197c055b356498944328bd00178b64a5e9f422c, its last data change, from January 2024, cut to the fields
-// the engine keeps:
+// exercises.ndjson started as free-exercise-db (public domain) pinned at commit
+// a304abf2afcf2d2e89db658431f2a1ae52b5ebf1 from 20 December 2026, cut to the fields the engine keeps:
 //
-//	curl -fsSL https://raw.githubusercontent.com/yuhonas/free-exercise-db/5197c055b356498944328bd00178b64a5e9f422c/dist/exercises.json |
+//	curl -fsSL https://raw.githubusercontent.com/yuhonas/free-exercise-db/a304abf2afcf2d2e89db658431f2a1ae52b5ebf1/dist/exercises.json |
 //		jq -c '.[] | {name, category, equipment, mechanic, primaryMuscles, secondaryMuscles}'
 //
 // We maintain the file ourselves from there: edit it, then run go generate.

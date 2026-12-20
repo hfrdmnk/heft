@@ -2,8 +2,8 @@ package engine
 
 //go:generate go run ./cmd/catalogue
 
-// Exercise is a catalogue entry. The catalogue starts from free-exercise-db (public domain) as of its
-// January 2024 commit, and cmd/catalogue/exercises.ndjson is the copy we maintain.
+// Exercise is a catalogue entry. The catalogue is free-exercise-db (public domain) pinned at commit a304abf
+// from December 2026, and cmd/catalogue/exercises.ndjson is the copy we maintain from there.
 type Exercise struct {
 	Name      string
 	Category  Category
@@ -128,10 +128,11 @@ var aliases = [...]struct{ name, exercise string }{
 	{"Plank", "Plank"},
 	{"Crunches", "Crunches"},
 	{"Kettlebell swing", "One-Arm Kettlebell Swings"},
-	{"Run", "Running, Treadmill"},
-	{"Walk", "Walking, Treadmill"},
+	{"Run", "Running, Outdoor"},
+	{"Walk", "Walking, Outdoor"},
 	{"Bike", "Bicycling"},
 	{"Rowing", "Rowing, Stationary"},
+	{"Swimming", "Swimming, Freestyle"},
 	{"Jump rope", "Rope Jumping"},
 }
 
