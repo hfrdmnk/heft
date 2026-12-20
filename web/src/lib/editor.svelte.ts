@@ -184,12 +184,13 @@ export class Editor {
         this.typingName = false;
         if (parsed.tokens.length) {
             this.#replace(index, { ...line, text: `${name} ${line.text.slice(parsed.nameEnd)}` });
-            this.#select(start + name.length);
+            this.#select(start + name.length + 1);
             return;
         }
         const suggested = this.suggests ? suggestLine(name, this.lines.slice(0, index)) : { text: name };
-        this.#replace(index, { ...suggested, key: line.key });
-        this.#select(start + suggested.text.length);
+        const text = suggested.planned ? suggested.text : `${name} `;
+        this.#replace(index, { ...suggested, text, key: line.key });
+        this.#select(start + text.length);
     }
 
     pick(tokenIndex: number) {
