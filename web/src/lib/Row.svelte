@@ -1,6 +1,6 @@
 <script lang="ts">
     import type { Editor } from './editor.svelte';
-    import { formatToken, type Kind, type Token } from './engine';
+    import { formatToken, maxValue, type Kind, type Token } from './engine';
     import Icon from './Icon.svelte';
 
     let { editor }: { editor: Editor } = $props();
@@ -60,8 +60,10 @@
                         onclick={() => editor.step(-1)}><Icon name="minus" size={20} /></button
                     >
                     <b aria-live="polite"><Icon name={kind} size={18} />{formatToken(token, token.value)}</b>
-                    <button aria-label={stepLabel(token, true)} onclick={() => editor.step(1)}
-                        ><Icon name="plus" size={20} /></button
+                    <button
+                        aria-label={stepLabel(token, true)}
+                        aria-disabled={token.value >= maxValue(token)}
+                        onclick={() => editor.step(1)}><Icon name="plus" size={20} /></button
                     >
                 </div>
             {:else}

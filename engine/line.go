@@ -36,13 +36,13 @@ type Span struct{ Start, End int }
 // Token is one quantity written on a line.
 type Token struct {
 	Kind Kind
-	// Span covers the token as written, unit or keyword included, such as "60kg", "@8" or "rpe 7.5".
+	// Span covers the token as written, unit or @ included, such as "60kg" or "@8".
 	Span Span
 	// Number covers only the number the editor adjusts, such as "60", "8" or "10:48". It is empty for the
 	// sets token of a reps list such as 8,8,7, whose count is not written.
 	Number Span
-	// Unit is one of kg, lb, s, min, h, m, km, rpe and rir, or empty for reps, sets, clock times and
-	// weights written without a unit.
+	// Unit is one of kg, lb, s, min, h, m and km, or empty for reps, sets, effort, clock times and weights
+	// written without a unit.
 	Unit string
 }
 
@@ -58,9 +58,8 @@ type Set struct {
 	Unit    string
 	Seconds int
 	Metres  int
-	// Effort is the number exactly as written, on the scale in EffortScale: rpe or rir.
-	Effort      string
-	EffortScale string
+	// Effort is the rate of perceived exertion, from 1 to 10, exactly as written.
+	Effort string
 }
 
 // Line is a parsed workout line. Name is the text before the numbers, or after them when nothing comes
@@ -128,7 +127,7 @@ func ParseLine(text string) Line {
 	return l
 }
 
-// item parses one quantity starting at i, such as "3x8x60kg" or "rpe 7.5", and returns where it ends. It
+// item parses one quantity starting at i, such as "3x8x60kg" or "@7.5", and returns where it ends. It
 // changes nothing when no quantity starts at i or when the quantity repeats a value the line already has.
 func (p *parser) item(i int) (int, bool) {
 	saved := *p
@@ -152,45 +151,27 @@ func (p *parser) boundary(i int) bool {
 
 func (p *parser) effort(i int) (int, bool) {
 	s := p.s
-	if i >= len(s) {
+	if i >= len(s) || s[i] != '@' {
 		return 0, false
 	}
-	scale := "rpe"
-	var j, end int
-	if s[i] == '@' {
-		// "@ 100 kg" means at 100 kg; only a number without a unit is effort.
-		op, ok := p.operand(skipSpace(s, i+1))
-		switch {
-		case !ok || op.list != nil:
-			return 0, false
-		case op.kind == Weight:
-			return op.span.End, p.weight(op)
-		case op.kind != 0:
-			return 0, false
-		}
-		j, end = op.number.Start, op.number.End
-	} else {
-		w := word(s, i)
-		switch lower(s[i:w]) {
-		case "rpe":
-		case "rir":
-			scale = "rir"
-		default:
-			return 0, false
-		}
-		j = skipSpace(s, w)
-		end = number(s, j)
-		if end == j {
-			return 0, false
-		}
+	// "@ 100 kg" means at 100 kg; only a number without a unit is effort.
+	op, ok := p.operand(skipSpace(s, i+1))
+	switch {
+	case !ok || op.list != nil:
+		return 0, false
+	case op.kind == Weight:
+		return op.span.End, p.weight(op)
+	case op.kind != 0:
+		return 0, false
 	}
-	if p.has&hasEffort != 0 {
+	n := op.number
+	if v, ok := whole(s[n.Start:n.End], 100); !ok || v < 100 || v > 1000 || p.has&hasEffort != 0 {
 		return 0, false
 	}
 	p.has |= hasEffort
-	p.set.Effort, p.set.EffortScale = s[j:end], scale
-	p.tokens = append(p.tokens, Token{Kind: Effort, Span: Span{i, end}, Number: Span{j, end}, Unit: scale})
-	return end, true
+	p.set.Effort = s[n.Start:n.End]
+	p.tokens = append(p.tokens, Token{Kind: Effort, Span: Span{i, n.End}, Number: n})
+	return n.End, true
 }
 
 // operand is one number of a set expression such as 3x8x60kg, with its unit.

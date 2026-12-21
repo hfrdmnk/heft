@@ -1,5 +1,5 @@
 import { tick } from 'svelte';
-import { parseLine, withValue } from './engine';
+import { maxValue, parseLine, withValue } from './engine';
 import { matchingNames, suggestLine } from './exercises';
 import { history, type Line } from './store.svelte';
 
@@ -219,8 +219,8 @@ export class Editor {
         if (this.picked === undefined) return;
         const { index, start, line, parsed } = this.current;
         const token = parsed.tokens[this.picked];
-        const value = Math.round((token.value + delta) * 100) / 100;
-        if (value < 1) return;
+        const value = Math.min(Math.round((token.value + delta) * 100) / 100, maxValue(token));
+        if (value < 1 || value === token.value) return;
         const text = withValue(line.text, token, value);
         this.#replace(index, { ...line, text });
         this.#select(start + parseLine(text).tokens[this.picked].number.end);

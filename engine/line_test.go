@@ -19,9 +19,8 @@ func TestParseLine(t *testing.T) {
 		{"Push ups 20", "Push ups", "", []string{"reps@9 [20]"}, Set{Sets: 1, Reps: 20}},
 		{"Plank 45s", "Plank", "", []string{"duration@6 [45]s"}, Set{Sets: 1, Seconds: 45}},
 		{"Run 2km 10:48", "Run", "", []string{"distance@4 [2]km", "duration@8 [10:48]"}, Set{Sets: 1, Metres: 2000, Seconds: 648}},
-		{"Bench press 8x60kg @8", "Bench press", "", []string{"reps@12 [8]", "weight@14 [60]kg", "effort@19 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
-		{"Squat 5x100kg rpe 7.5", "Squat", "", []string{"reps@6 [5]", "weight@8 [100]kg", "effort@14 rpe [7.5]"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg", Effort: "7.5", EffortScale: "rpe"}},
-		{"Squat 5x100kg RIR 2", "Squat", "", []string{"reps@6 [5]", "weight@8 [100]kg", "effort@14 RIR [2]"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg", Effort: "2", EffortScale: "rir"}},
+		{"Bench press 8x60kg @8", "Bench press", "", []string{"reps@12 [8]", "weight@14 [60]kg", "effort@19 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8"}},
+		{"Squat 5x100kg @7.5", "Squat", "", []string{"reps@6 [5]", "weight@8 [100]kg", "effort@14 @[7.5]"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg", Effort: "7.5"}},
 		{"Squat 5×100kg", "Squat", "", []string{"reps@6 [5]", "weight@9 [100]kg"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg"}},
 		{"Curl 10x25lbs", "Curl", "", []string{"reps@5 [10]", "weight@8 [25]lbs"}, Set{Sets: 1, Reps: 10, Weight: "25", Unit: "lb"}},
 		{"Curl 10 x 25 lb", "Curl", "", []string{"reps@5 [10]", "weight@10 [25] lb"}, Set{Sets: 1, Reps: 10, Weight: "25", Unit: "lb"}},
@@ -37,11 +36,10 @@ func TestParseLine(t *testing.T) {
 		{"Bench 60kg x 8", "Bench", "", []string{"weight@6 [60]kg", "reps@13 [8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 		{"Bench 60kg 8", "Bench", "", []string{"weight@6 [60]kg", "reps@11 [8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 		{"Bench 60kg", "Bench", "", []string{"weight@6 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
-		{"Bench 8x60kg@8", "Bench", "", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@12 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
-		{"Squat 5x5 @ 100 kg @8", "Squat", "", []string{"sets@6 [5]", "reps@8 [5]", "weight@12 [100] kg", "effort@19 @[8]"}, Set{Sets: 5, Reps: 5, Weight: "100", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
+		{"Bench 8x60kg@8", "Bench", "", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@12 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8"}},
+		{"Squat 5x5 @ 100 kg @8", "Squat", "", []string{"sets@6 [5]", "reps@8 [5]", "weight@12 [100] kg", "effort@19 @[8]"}, Set{Sets: 5, Reps: 5, Weight: "100", Unit: "kg", Effort: "8"}},
 		{"Bench 8 @ 60kg", "Bench", "", []string{"reps@6 [8]", "weight@10 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
 		{"Bench @60kg", "Bench", "", []string{"weight@7 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
-		{"Squat 5x100kg rpe 8 m", "Squat", "m", []string{"reps@6 [5]", "weight@8 [100]kg", "effort@14 rpe [8]"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
 		{"Bench 82,5kg", "Bench", "", []string{"weight@6 [82,5]kg"}, Set{Sets: 1, Weight: "82.5", Unit: "kg"}},
 		{"Squat 5x82,5kg", "Squat", "", []string{"reps@6 [5]", "weight@8 [82,5]kg"}, Set{Sets: 1, Reps: 5, Weight: "82.5", Unit: "kg"}},
 		{"Run 2,5km", "Run", "", []string{"distance@4 [2,5]km"}, Set{Sets: 1, Metres: 2500}},
@@ -80,7 +78,7 @@ func TestParseLine(t *testing.T) {
 
 		// A value written twice ends the numbers; the rest is a note.
 		{"Bench 8x60kg 10x60kg", "Bench", "10x60kg", []string{"reps@6 [8]", "weight@8 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
-		{"Bench 8x60kg @8 @9", "Bench", "@9", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@13 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8", EffortScale: "rpe"}},
+		{"Bench 8x60kg @8 @9", "Bench", "@9", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@13 @[8]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "8"}},
 
 		// Numbers inside a word are part of the name.
 		{"90/90 stretch 60s", "90/90 stretch", "", []string{"duration@14 [60]s"}, Set{Sets: 1, Seconds: 60}},
@@ -98,6 +96,13 @@ func TestParseLine(t *testing.T) {
 		{"Squat 0x10", "Squat 0x10", "", nil, Set{}},
 		{"Plank 45,5s", "Plank 45,5s", "", nil, Set{}},
 		{"Push ups 99999999999", "Push ups 99999999999", "", nil, Set{}},
+		{"Bench 8x60kg @10.5", "Bench", "@10.5", []string{"reps@6 [8]", "weight@8 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
+		{"Bench 8x60kg @0.5", "Bench", "@0.5", []string{"reps@6 [8]", "weight@8 [60]kg"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg"}},
+		{"Bench 8x60kg @10", "Bench", "", []string{"reps@6 [8]", "weight@8 [60]kg", "effort@13 @[10]"}, Set{Sets: 1, Reps: 8, Weight: "60", Unit: "kg", Effort: "10"}},
+
+		// Effort is only written with @; a keyword such as rpe or rir is a note.
+		{"Squat 5x100kg rir 2", "Squat", "rir 2", []string{"reps@6 [5]", "weight@8 [100]kg"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg"}},
+		{"Squat 5x100kg rpe 8", "Squat", "rpe 8", []string{"reps@6 [5]", "weight@8 [100]kg"}, Set{Sets: 1, Reps: 5, Weight: "100", Unit: "kg"}},
 
 		// A shape that does not fit keeps its longest fitting start.
 		{"Bench 60kg x 40kg", "Bench", "x 40kg", []string{"weight@6 [60]kg"}, Set{Sets: 1, Weight: "60", Unit: "kg"}},
@@ -141,7 +146,7 @@ func TestReplaceNumber(t *testing.T) {
 	l := ParseLine(text)
 	w := l.Tokens[2].Number
 	l = ParseLine(text[:w.Start] + "85" + text[w.End:])
-	if l.Set != (Set{Sets: 3, Reps: 8, Weight: "85", Unit: "kg", Effort: "8", EffortScale: "rpe"}) {
+	if l.Set != (Set{Sets: 3, Reps: 8, Weight: "85", Unit: "kg", Effort: "8"}) {
 		t.Errorf("after replacing the weight, set %+v", l.Set)
 	}
 }

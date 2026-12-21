@@ -75,13 +75,7 @@
           "metres": { "type": "integer", "minimum": 0 },
           "effort": {
             "type": "string",
-            "description": "The effort as a decimal number on effortScale, such as \"7.5\".",
-            "maxLength": 16
-          },
-          "effortScale": {
-            "type": "string",
-            "description": "rpe: rate of perceived exertion. rir: reps in reserve.",
-            "knownValues": ["rpe", "rir"],
+            "description": "The rate of perceived exertion from 1 to 10 as a decimal number, such as \"7.5\".",
             "maxLength": 16
           }
         }

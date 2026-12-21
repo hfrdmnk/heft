@@ -132,8 +132,6 @@ func appendSet(b []byte, s engine.Set) []byte {
 	b = strconv.AppendInt(b, int64(s.Metres), 10)
 	b = append(b, `,"effort":`...)
 	b = appendString(b, s.Effort)
-	b = append(b, `,"effortScale":`...)
-	b = appendString(b, s.EffortScale)
 	return append(b, '}')
 }
 

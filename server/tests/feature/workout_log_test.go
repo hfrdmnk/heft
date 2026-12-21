@@ -35,7 +35,7 @@ func TestPushedLinesAreStoredWithTheirParsedValuesAndPullBack(t *testing.T) {
 	lines := []map[string]any{
 		{"key": "3mabc2222222a", "date": "2026-12-19", "position": 0, "text": "Bench press 5x82,5kg @8", "status": "done", "updatedAt": "2026-12-19T18:00:00Z"},
 		{"key": "3mabc2222222b", "date": "2026-12-19", "position": 1, "text": "", "status": "done", "updatedAt": "2026-12-19T18:00:01Z"},
-		{"key": "3mabc2222222c", "date": "2026-12-19", "position": 2, "text": " Row 2km 8:30 rir 2 ", "status": "planned", "updatedAt": "2026-12-19T18:00:02Z"},
+		{"key": "3mabc2222222c", "date": "2026-12-19", "position": 2, "text": " Row 2km 8:30 @7 ", "status": "planned", "updatedAt": "2026-12-19T18:00:02Z"},
 		{"key": "3mabc2222222d", "date": "2026-12-18", "position": 0, "text": "Squat 3x5x100lb", "status": "done", "updatedAt": "2026-12-18T09:00:00Z"},
 		{"key": "3mabc2222222e", "date": "2026-12-19", "position": 3, "text": "Pull ups 8,8,7", "status": "planned", "updatedAt": "2026-12-19T18:00:03Z"},
 	}
@@ -47,7 +47,7 @@ func TestPushedLinesAreStoredWithTheirParsedValuesAndPullBack(t *testing.T) {
 	want := map[string]any{
 		"$type": "page.heft.line", "text": "Bench press 5x82,5kg @8", "date": "2026-12-19", "status": "done",
 		"position": float64(0), "updatedAt": "2026-12-19T18:00:00.000Z",
-		"name": "Bench press", "reps": float64(5), "weight": "82.5", "unit": "kg", "effort": "8", "effortScale": "rpe",
+		"name": "Bench press", "reps": float64(5), "weight": "82.5", "unit": "kg", "effort": "8",
 	}
 	if fmt.Sprint(bench) != fmt.Sprint(want) {
 		t.Errorf("bench record = %v\nwant %v", bench, want)
@@ -57,7 +57,7 @@ func TestPushedLinesAreStoredWithTheirParsedValuesAndPullBack(t *testing.T) {
 		t.Errorf("blank line record = %v, want empty text and no parsed values", blank)
 	}
 	row := pds.record(atproto.LineCollection, "3mabc2222222c")
-	if row["text"] != " Row 2km 8:30 rir 2 " || row["metres"] != float64(2000) || row["seconds"] != float64(510) || row["effortScale"] != "rir" || row["status"] != "planned" {
+	if row["text"] != " Row 2km 8:30 @7 " || row["metres"] != float64(2000) || row["seconds"] != float64(510) || row["effort"] != "7" || row["status"] != "planned" {
 		t.Errorf("row record = %v", row)
 	}
 	squat := pds.record(atproto.LineCollection, "3mabc2222222d")

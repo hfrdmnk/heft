@@ -34,7 +34,6 @@ func TestSuggest(t *testing.T) {
 
 		// Effort: the Epley one-rep max run backwards for the same reps at RPE 8, rounded to the nearest step.
 		{"RPE 7 adds weight", "Bench press", "", []string{"Bench press 8x60kg @7"}, RuleEffort, IconArrow, "8x62.5kg"},
-		{"RIR 3 is RPE 7", "Bench press", "", []string{"Bench press 8x60kg rir 3"}, RuleEffort, IconArrow, "8x62.5kg"},
 		{"RPE 9 repeats rather than dropping weight", "Bench press", "", []string{"Bench press 8x60kg @9"}, RuleRepeat, IconNone, "8x60kg"},
 		{"effort in pounds rounds to 5", "Bench press", "", []string{"Bench press 5x200lb @5"}, RuleEffort, IconArrow, "5x215lb"},
 

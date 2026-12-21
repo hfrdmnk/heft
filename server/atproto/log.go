@@ -113,22 +113,21 @@ var recordKey = rule.Regex(`^[234567abcdefghij][234567abcdefghijklmnopqrstuvwxyz
 // lineRecord is a page.heft.line record: the line as written, plus the values
 // the engine reads from it, so other apps needn't parse Heft's notation.
 type lineRecord struct {
-	Type        string `json:"$type"`
-	Text        string `json:"text"`
-	Date        string `json:"date"`
-	Status      string `json:"status"`
-	Position    int    `json:"position"`
-	UpdatedAt   string `json:"updatedAt"`
-	Name        string `json:"name,omitempty"`
-	Sets        int    `json:"sets,omitempty"`
-	Reps        int    `json:"reps,omitempty"`
-	SetReps     []int  `json:"setReps,omitempty"`
-	Weight      string `json:"weight,omitempty"`
-	Unit        string `json:"unit,omitempty"`
-	Seconds     int    `json:"seconds,omitempty"`
-	Metres      int    `json:"metres,omitempty"`
-	Effort      string `json:"effort,omitempty"`
-	EffortScale string `json:"effortScale,omitempty"`
+	Type      string `json:"$type"`
+	Text      string `json:"text"`
+	Date      string `json:"date"`
+	Status    string `json:"status"`
+	Position  int    `json:"position"`
+	UpdatedAt string `json:"updatedAt"`
+	Name      string `json:"name,omitempty"`
+	Sets      int    `json:"sets,omitempty"`
+	Reps      int    `json:"reps,omitempty"`
+	SetReps   []int  `json:"setReps,omitempty"`
+	Weight    string `json:"weight,omitempty"`
+	Unit      string `json:"unit,omitempty"`
+	Seconds   int    `json:"seconds,omitempty"`
+	Metres    int    `json:"metres,omitempty"`
+	Effort    string `json:"effort,omitempty"`
 }
 
 type routineRecord struct {
@@ -326,20 +325,19 @@ func newLineRecord(l Line) lineRecord {
 	parsed := engine.ParseLine(l.Text)
 
 	record := lineRecord{
-		Type:        LineCollection,
-		Text:        l.Text,
-		Date:        l.Date,
-		Status:      l.Status,
-		Position:    l.Position,
-		UpdatedAt:   datetime(l.UpdatedAt),
-		Name:        parsed.Name,
-		Reps:        parsed.Set.Reps,
-		Weight:      parsed.Set.Weight,
-		Unit:        parsed.Set.Unit,
-		Seconds:     parsed.Set.Seconds,
-		Metres:      parsed.Set.Metres,
-		Effort:      parsed.Set.Effort,
-		EffortScale: parsed.Set.EffortScale,
+		Type:      LineCollection,
+		Text:      l.Text,
+		Date:      l.Date,
+		Status:    l.Status,
+		Position:  l.Position,
+		UpdatedAt: datetime(l.UpdatedAt),
+		Name:      parsed.Name,
+		Reps:      parsed.Set.Reps,
+		Weight:    parsed.Set.Weight,
+		Unit:      parsed.Set.Unit,
+		Seconds:   parsed.Set.Seconds,
+		Metres:    parsed.Set.Metres,
+		Effort:    parsed.Set.Effort,
 	}
 	if parsed.Set.Sets > 1 {
 		record.Sets = parsed.Set.Sets

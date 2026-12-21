@@ -409,10 +409,7 @@ func forEachSet(page string, f func(exerciseID, done)) {
 			}
 		}
 		if e, ok := whole(s.Effort, 100); ok && s.Effort != "" {
-			d.rir, d.effort = e, true
-			if s.EffortScale == "rpe" {
-				d.rir = max(1000-e, 0)
-			}
+			d.rir, d.effort = 1000-e, true
 		}
 		id := identify(l.Name)
 		var list []int

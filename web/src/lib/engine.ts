@@ -8,7 +8,7 @@ export type Token = {
     kind: Kind;
     /** The number as a value; a clock time such as 10:48 in seconds. */
     value: number;
-    /** kg, lb, s, min, h, m, km, rpe or rir, or empty for reps, sets, clock times and weights without a unit. */
+    /** kg, lb, s, min, h, m or km, or empty for reps, sets, effort, clock times and weights without a unit. */
     unit: string;
     /** The token as written, such as "60kg" or "@8". */
     text: string;
@@ -143,6 +143,11 @@ function formatNumber(token: Token, value: number): string {
 export function formatToken(token: Token, value: number): string {
     const from = token.number.start - token.start;
     return token.text.slice(0, from) + formatNumber(token, value) + token.text.slice(token.number.end - token.start);
+}
+
+/** The highest value the token takes: effort is RPE, which tops out at 10. */
+export function maxValue(token: Token): number {
+    return token.kind === 'effort' ? 10 : Infinity;
 }
 
 export function withValue(text: string, token: Token, value: number): string {
