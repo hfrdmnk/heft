@@ -201,13 +201,13 @@
         color: var(--muted);
     }
 
-    /* The number being adjusted. Multiplied, so a selection drawn by the textarea below still shows through */
+    /* The number being adjusted. Underlined, since the lines must keep the textarea's glyph positions, so a tint could
+    only grow over its neighbors */
     .at {
-        border-radius: 4px;
-        background: var(--tint);
-        box-shadow: 0 0 0 3px var(--tint);
         color: var(--deep);
-        mix-blend-mode: multiply;
+        text-decoration: underline 2px var(--c);
+        text-decoration-skip-ink: none;
+        text-underline-offset: 6px;
     }
 
     .caret {

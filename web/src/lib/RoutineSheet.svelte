@@ -233,7 +233,6 @@
         font: inherit;
         font-size: var(--text-quiet);
         line-height: 20px;
-        letter-spacing: -0.02em;
         color: var(--quiet);
     }
 
@@ -328,7 +327,6 @@
         margin-bottom: 24px;
         font-size: var(--text-quiet);
         line-height: 20px;
-        letter-spacing: -0.02em;
         color: var(--quiet);
     }
 

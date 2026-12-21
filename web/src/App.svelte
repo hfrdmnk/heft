@@ -136,7 +136,7 @@
                     aria-current={name === tab ? 'page' : undefined}
                     onclick={() => openTab(name)}
                 >
-                    <Icon {name} size={25} />
+                    <Icon {name} size={25} filled={name === tab} />
                 </button>
             {/each}
         </nav>
@@ -168,9 +168,8 @@
         display: flex;
         justify-content: space-between;
         padding: calc(var(--safe-top) + 12px) var(--margin) 12px;
-        font-size: var(--text-quiet);
-        line-height: 20px;
-        letter-spacing: -0.02em;
+        font-size: var(--text-header);
+        line-height: 24px;
         color: var(--quiet);
     }
 
